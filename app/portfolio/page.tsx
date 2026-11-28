@@ -102,7 +102,7 @@ export default function PortfolioHome() {
 
                 <div className="flex items-center justify-center gap-2">
                   <span className="px-2 py-0.5 text-[11px] font-bold rounded bg-blue-600 text-white">
-                    v0.3.0 개편
+                    리뉴얼
                   </span>
                   <h3 className="text-xl font-semibold text-center">
                     Gear &amp; Tower
@@ -133,7 +133,7 @@ export default function PortfolioHome() {
 
                 <div className="flex items-center justify-center gap-2">
                   <span className="px-2 py-0.5 text-[11px] font-semibold rounded bg-gray-100 text-gray-700 border border-gray-200">
-                    v0.2.4 원형
+                    베타
                   </span>
                   <h3 className="text-xl font-semibold text-center">
                     RogueTower
@@ -144,7 +144,7 @@ export default function PortfolioHome() {
                 </p>
                 <p className="text-sm text-gray-700 text-left mt-1">
                   절차적 맵 생성과 지형 난이도 수식, PlayFab 플레이 로그 기반
-                  밸런싱을 수행한 리뉴얼 전 베타 원형입니다.
+                  밸런싱을 수행한 리뉴얼 전 초기 베타 버전입니다.
                 </p>
               </Link>
 
@@ -549,7 +549,7 @@ export default function PortfolioHome() {
               {/* RogueTower (v0.2.4) */}
               <div className="mb-6">
                 <h5 className="text-lg font-semibold">
-                  RogueTower v0.2.4 (로그라이크 타워 디펜스 베타 원형, Unity,
+                  RogueTower (로그라이크 타워 디펜스 베타, Unity,
                   1인 개발)
                 </h5>
                 <ul className="list-disc list-inside text-sm text-gray-700 space-y-1 mt-1">

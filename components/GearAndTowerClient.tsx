@@ -163,7 +163,7 @@ export default function GearAndTowerClient({
               className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold
                          bg-blue-100 text-blue-800 hover:bg-blue-200 transition"
             >
-              개편 전 원형: RogueTower v0.2.4 보기 -&gt;
+              초기 베타: RogueTower 보기 -&gt;
             </Link>
             <a
               href="https://github.com/WooGeun-Nam/RogueTower-Code"
@@ -172,7 +172,7 @@ export default function GearAndTowerClient({
               className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold
                          bg-gray-200 text-gray-900 hover:bg-gray-300 transition"
             >
-              v0.2.4 GitHub Source
+              RogueTower GitHub Source
             </a>
           </div>
         </div>

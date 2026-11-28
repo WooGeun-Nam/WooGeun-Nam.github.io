@@ -63,6 +63,12 @@ const DevLogPage = ({ codeAssets }: Props) => {
                       Time.timeScale을 1로 강제 초기화하는 로직을 추가하여 문제
                       해결.
                     </p>
+                    <p className="pl-4 text-xs text-gray-600 mt-1">
+                      선택 이유: 각 UI 코루틴마다 별도 시간 스케일 예외 처리를
+                      중복 작성하기보다, 전역 배속 상태가 씬 경계를 넘지 않도록
+                      로비 진입 지점에서 단일 초기화하는 편이 누락 없이 안전하다고
+                      판단.
+                    </p>
                   </li>
                   <li>
                     <b>
@@ -74,6 +80,12 @@ const DevLogPage = ({ codeAssets }: Props) => {
                       작아지는 현상 발생. → 해결: 오디오 소스 풀링(Pooling) 및
                       재생 조절 기법을 도입하여 시스템 안정성과 사운드 품질을
                       동시에 개선.
+                    </p>
+                    <p className="pl-4 text-xs text-gray-600 mt-1">
+                      선택 이유: 매 타격마다 AudioSource를 생성·파괴하거나 단일
+                      소스로 덮어쓰면 GC 부하와 출력 왜곡이 발생하므로, 고정
+                      크기(maxSfxSources) 풀링과 동일 클립 최소 재생 간격
+                      쿨다운(sfxThrottleTime) 방식을 선택.
                     </p>
                     <div className="mt-3 space-y-4">
                       <CodeSnippetToggle
@@ -98,6 +110,12 @@ const DevLogPage = ({ codeAssets }: Props) => {
                       전, 원본 리스트의 `복사본`을 만들어 순회하도록 변경하여
                       오류를 원천적으로 방지.
                     </p>
+                    <p className="pl-4 text-xs text-gray-600 mt-1">
+                      선택 이유: 피격·사망 처리 중 EnemyList 제거 시점을
+                      전반적으로 지연 큐로 바꾸기보다, 스킬 발동 시점에 얕은
+                      복사본만 만들어 순회하는 편이 기존 스폰·사망 흐름에
+                      영향을 주지 않는 최소 변경 해법이라고 판단.
+                    </p>
                     <div className="mt-3 space-y-4">
                       <CodeSnippetToggle
                         title="/Data/SpecialSkills/StatueOfDestructionGod.cs"
@@ -112,6 +130,12 @@ const DevLogPage = ({ codeAssets }: Props) => {
                       문제: 렉 발생 시 빠른 투사체가 적을 관통하는 현상. → 해결:
                       투사체 Prefab의 Rigidbody 2D 컴포넌트에서 Collision
                       Detection을 `Discrete`에서 `Continuous`로 변경하여 해결.
+                    </p>
+                    <p className="pl-4 text-xs text-gray-600 mt-1">
+                      선택 이유: 투사체마다 매 프레임 이전 위치와의 Raycast 충돌
+                      보정을 직접 작성하지 않고도 물리 엔진의 연속 충돌 검사로
+                      관통을 차단할 수 있어, 코드 복잡도를 늘리지 않는 설정
+                      전환을 선택.
                     </p>
                   </li>
                 </ul>
@@ -165,6 +189,12 @@ const DevLogPage = ({ codeAssets }: Props) => {
                       인한 성능 저하 및 게임 멈춤 현상. → 해결: 애니메이션 시작
                       전 필요한 모든 아이콘을 미리 불러오는 `Preloading` 방식을
                       적용하고, `try-finally` 구문을 추가하여 안정성 강화.
+                    </p>
+                    <p className="pl-4 text-xs text-gray-600 mt-1">
+                      선택 이유: 슬롯 연출 루프 안에서 동기 리소스 로드가
+                      반복되면 프레임 히치가 생기고, 코루틴 도중 예외가 나면
+                      진행 플래그(isGachaInProgress)와 닫기 버튼이 잠긴 채 남을
+                      수 있어 사전 일괄 로드와 finally 상태 복구 구조를 선택.
                     </p>
                     <div className="mt-3 space-y-4">
                       <CodeSnippetToggle
@@ -220,6 +250,12 @@ const DevLogPage = ({ codeAssets }: Props) => {
                     `finalWaveEnemyInfo` 등 주요 플레이 로그가 누락되던 문제
                     해결. (적 정보 수집 방식을 `실시간 조회`에서 `웨이브 샘플
                     저장` 방식으로 변경)
+                    <p className="pl-4 text-xs text-gray-600 mt-1">
+                      선택 이유: 런 종료 시점에는 이미 처치되거나 풀로 반환된
+                      적 인스턴스가 많아 씬 내 실시간 조회 시 정보가 비므로,
+                      웨이브 진행 중 샘플 프리팹을 캐싱했다가 종료 시 정산하는
+                      스냅샷 방식을 선택.
+                    </p>
                   </li>
                   <div className="mt-3 space-y-4">
                     <CodeSnippetToggle
@@ -321,8 +357,14 @@ const DevLogPage = ({ codeAssets }: Props) => {
                     </b>
                     <p className="pl-4 text-xs">
                       문제: 빌드 환경에서 UI 전환이 느려지는 문제 발생. → 해결:
-                      Time.timeScale에 영향받지 않도록 DeltaTime 기반으로 로직을
-                      변경하고, animationDuration으로 속도를 제어.
+                      프레임 속도(FPS)에 영향받지 않도록 Time.deltaTime 기반
+                      보간 로직으로 변경하고, animationDuration으로 속도를 제어.
+                    </p>
+                    <p className="pl-4 text-xs text-gray-600 mt-1">
+                      선택 이유: 프레임 단위 이동은 에디터와 빌드 환경의 FPS
+                      차이에 따라 전환 체감 속도가 흔들리므로, 경과 시간과
+                      목표 시간(animationDuration) 비율로 Vector2.Lerp를 적용해
+                      환경별 일관된 전환 속도를 보장하기 위해 선택.
                     </p>
                     <div className="mt-3 space-y-4">
                       <CodeSnippetToggle

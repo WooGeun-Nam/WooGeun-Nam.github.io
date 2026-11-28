@@ -144,20 +144,12 @@ export default async function RogueTowerPage({ initialTab = "plan" }: RogueTower
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/projects/gearandtower"
-              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold
-                         bg-blue-600 text-white hover:bg-blue-700 transition"
-            >
-              스팀 출시 리뉴얼: Gear &amp; Tower v0.3.0 보기 -&gt;
-            </Link>
-
             <a
               href="https://drive.google.com/file/d/1f3eNnKfts_eKnNyIHo1nAcWxsLohogxM/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold
-                         bg-blue-100 text-blue-800 hover:bg-blue-200 transition"
+                         bg-blue-600 text-white hover:bg-blue-700 transition"
             >
               Demo Download
             </a>
@@ -171,6 +163,14 @@ export default async function RogueTowerPage({ initialTab = "plan" }: RogueTower
             >
               GitHub Source
             </a>
+
+            <Link
+              href="/projects/gearandtower"
+              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium
+                         border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition"
+            >
+              스팀 출시 리뉴얼: Gear &amp; Tower v0.3.0 보기 -&gt;
+            </Link>
           </div>
         </div>
       </section>

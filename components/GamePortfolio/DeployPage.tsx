@@ -305,6 +305,25 @@ const DeployPage: React.FC<DeployPageProps> = ({ onTabChange }) => {
         ※ 폴더 내 2DTowerDefense.exe 또는 RogueTower.exe 파일을 통해 게임 실행
       </p>
 
+      {/* 플레이 영상 섹션 */}
+      <div className="mb-6 p-4 border rounded-lg bg-white shadow-sm">
+        <h3 className="text-lg font-bold mb-1">플레이 영상 (v0.2.4)</h3>
+        <p className="text-xs text-gray-600 mb-3">
+          초기 리셋 상태에서 난이도 1 한 판 완료까지의 코어 루프(특성 선택, 스킬 사용, 장비 획득 및 장착)를 담은 컷편집 영상입니다.
+        </p>
+        <div className="w-full max-w-3xl mx-auto aspect-video">
+          <iframe
+            src="https://www.youtube.com/embed/QzHsWFU_rNs"
+            title="RogueTower v0.2.4 플레이 영상"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="w-full h-full rounded-lg shadow"
+          />
+        </div>
+      </div>
+
       {/* 프로젝트 정보 섹션 */}
       <div className="mb-6 p-4 border rounded-lg bg-white shadow-sm">
         <h3 className="text-lg font-bold mb-3">프로젝트 정보 (Project Info)</h3>
@@ -323,6 +342,17 @@ const DeployPage: React.FC<DeployPageProps> = ({ onTabChange }) => {
           </p>
           <p>
             <span className="font-semibold w-28 inline-block">상세 정보:</span>
+            <a
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                onTabChange("tech"); // 'tech' 탭으로 전환
+              }}
+              className="text-blue-600 hover:underline"
+            >
+              기술서 보기
+            </a>
+            <span className="mx-2">|</span>
             <a
               href="#"
               onClick={(e) => {

@@ -118,7 +118,7 @@ const PlanPage = ({ onTabChange }: Props) => {
               phase: "03",
               name: "장비 파밍 & 도감",
               sub: "장기 스탯 성장",
-              desc: "매 10W 보스 공략으로 획득한 장비를 도감에 등록하고, RCoin을 소모해 상점에서 상위 장비를 획득·장착합니다.",
+              desc: "30W 보스 처치로 획득한 장비를 도감에 등록하고, RCoin을 소모해 상점에서 상위 장비를 획득·장착합니다.",
             },
             {
               phase: "04",
@@ -156,7 +156,7 @@ const PlanPage = ({ onTabChange }: Props) => {
             <ol className="list-decimal pl-4 space-y-2 text-xs sm:text-sm text-gray-700 leading-relaxed">
               <li>첫 웨이브 특성을 선택하여 해당 판의 주력 타워 및 빌드 방향 결정</li>
               <li><b>[타워 배치 → 적 처치 → 골드 획득 → 강화]</b> 실시간 전투 진행</li>
-              <li>매 10W 보스 공략을 거쳐 30W 완주 시 난이도 비례 장비 보상을 획득하고 대기실로 복귀</li>
+              <li>20W 중간보스와 30W 최종 보스 처치 시 난이도 비례 장비 보상을 획득하고 대기실로 복귀</li>
             </ol>
           </div>
         </div>
@@ -301,24 +301,24 @@ const PlanPage = ({ onTabChange }: Props) => {
 
           <div className="p-6 rounded-2xl bg-gray-50/80 border border-gray-200 space-y-4">
             <span className="text-xs font-bold text-blue-600 uppercase tracking-wide">웨이브 구성</span>
-            <h3 className="font-bold text-gray-900 text-base">웨이브 구성 (10 웨이브 구조 · 총 30W)</h3>
+            <h3 className="font-bold text-gray-900 text-base">웨이브 구성 (일반 30W · 무한 10W 주기)</h3>
             <div className="space-y-3">
               <div className="p-4 rounded-xl bg-white border border-gray-200">
-                <span className="text-xs font-bold text-blue-600">일반 웨이브 (1~5, 7~9W)</span>
+                <span className="text-xs font-bold text-blue-600">일반 웨이브 (일반 20기 · 무한 30기)</span>
                 <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-                  웨이브당 30마리 적이 지속 유입되며, 다중 공격 딜러 배치와 초반 기본 자원 파밍을 유도합니다.
+                  다수의 적이 유입되어 창술사·궁수 중심의 다중 공격 딜러 배치와 기본 자원 파밍을 유도하며, 10웨이브마다 랜덤 보상 강화량(+1)이 증가합니다.
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-white border border-gray-200">
-                <span className="text-xs font-bold text-purple-600">네임드 웨이브 (6W)</span>
+                <span className="text-xs font-bold text-purple-600">중간보스 (일반 20W · 무한 5W 주기, 10기)</span>
                 <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-                  고체력 정예 몬스터가 출현하여, 광역 공격 위주 빌드가 단일 딜러(검사·레이저)를 함께 갖추도록 유도합니다.
+                  일반 모드 20W와 무한 모드 매 5·15·25W마다 고체력 정예가 출현하여, 광역 위주 빌드가 단일 딜러(검사·레이저)를 갖추도록 유도합니다.
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-white border border-gray-200">
-                <span className="text-xs font-bold text-red-600">보스 웨이브 (매 10W · 10/20/30W)</span>
+                <span className="text-xs font-bold text-red-600">보스 웨이브 (일반 30W · 무한 10W 주기, 1기)</span>
                 <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-                  10웨이브마다 강력한 보스 몬스터가 등장해 화력을 시험하며, 처치 시 선택한 난이도 구간에 따라 가중치 장비 보상을 드랍합니다.
+                  일반 모드 30W 보스 처치 시 선택한 난이도 구간에 따라 가중치 장비 보상을 드랍하며, 무한 모드에서는 매 10W마다 보스가 반복 등장합니다.
                 </p>
               </div>
             </div>

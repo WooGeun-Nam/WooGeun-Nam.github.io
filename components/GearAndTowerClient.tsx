@@ -108,16 +108,16 @@ export default function GearAndTowerClient({
   ];
 
   const excelSheets = [
-    { sheet: "Localization (다국어 텍스트)", rows: "629행 / 633키", target: "한국어와 영어 실시간 전환 JSON 테이블" },
+    { sheet: "Localization (다국어 텍스트)", rows: "692행 / 692키", target: "한국어와 영어 실시간 전환 JSON 테이블" },
     { sheet: "Equipments (장비 데이터)", rows: "122행", target: "장비 능력치, 등급, 아이콘, 다국어 설명 데이터" },
-    { sheet: "EquipmentSets (세트 효과)", rows: "8행", target: "동등 티어 8종 장비 세트 시너지 데이터" },
+    { sheet: "EquipmentSets (세트 효과)", rows: "12행", target: "2축(공격 형태·데미지 속성) 12종 세트 시너지 데이터" },
     { sheet: "AbyssNodes (특성 트리 노드)", rows: "30행", target: "4계열 장기 특성 트리 노드 효과 및 비용 데이터" },
     { sheet: "EnemyScaling (웨이브 성장)", rows: "26행", target: "웨이브별 체력·방어력 배율 및 도전 모드 계단식 곡선" },
     { sheet: "Enemies (몬스터 20종)", rows: "20행", target: "테마 몬스터 및 보스 종족값(bstBudget) 데이터" },
     { sheet: "Upgrades (공방 강화)", rows: "13행", target: "전투 중 물리·마법 업그레이드 수치 데이터" },
     { sheet: "StoryDialogue (스토리 대사)", rows: "8행", target: "대사 테이블 (출시 우선순위 조정으로 미배치)" },
-    { sheet: "Towers (타워 6종)", rows: "6행", target: "타워 기본 능력치 및 창술사 비용(180TC) 데이터" },
-    { sheet: "DropRates (상점 뽑기 확률)", rows: "4행", target: "장비 등급별 뽑기 확률 데이터" },
+    { sheet: "Towers (타워 6종)", rows: "6행", target: "타워 6종 2축 분류(AttackCategory×DamageType) 및 기본 스탯" },
+    { sheet: "DropRates (장비 드롭 확률)", rows: "8행", target: "8단계(노말·하드) 5등급 장비 드롭 확률 데이터" },
   ];
 
   return (
@@ -403,10 +403,10 @@ export default function GearAndTowerClient({
                     장기 성장
                   </span>
                   <h3 className="text-lg font-bold text-gray-900">
-                    동등 티어 세트와 장비 강화
+                    12종 2축 세트 시너지와 장비 강화
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    특정 최상위 세트만 강제되지 않도록 세트 간 위상을 동등하게 재조정하고 장착 화면을 개편했습니다. 또한 파밍 이후에도 지속적인 성장 목표를 가질 수 있도록 재화를 소모해 장비를 강화하는 시스템을 새로 도입했습니다.
+                    전설·장신구를 배제한 일반~서사 장비 조합 2·3·5피스 12종 세트를 구성하고, 공격 형태(근접·원거리)와 데미지 속성(물리·마법·복합 50% 분배) 2축을 독립 연산하도록 설계했습니다. 노말 최종 지역 정복 후 세트 도감이 열리며 하드 스테이지 최초 클리어마다 미해금 조합법을 1종씩 확정 획득하고 대장간 강화와 연계해 성장할 수 있습니다.
                   </p>
                 </div>
               </div>
@@ -539,7 +539,7 @@ export default function GearAndTowerClient({
                     20웨이브 테마 보스전과 상단 대형 체력 바
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    일반 물량 웨이브 편중을 완화하기 위해 기존 중간보스를 제거하고 5웨이브 단위로 네임드 몬스터가 등장하도록 재편했습니다. 최종 웨이브에는 일반 몬스터와 다른 동작 방식과 초원·설원·사막·마그마 테마별 고유 스킬을 구사하는 보스전을 신설했으며, 상단 중앙의 전용 대형 HP 바를 통해 RPG 보스 공략의 직관성을 높였습니다. 일반 모드에서는 스테이지 최종 보스로 등장하며, 무한 모드를 개편한 도전 모드에서는 20웨이브마다 보스가 등장하고 돌파 시 난이도가 계단식으로 상승하도록 설계했습니다.
+                    5웨이브 단위로 네임드 몬스터가 등장하며(노말 10기 / 하드 20기), 20웨이브에는 초원·설원·사막·용암 테마별 보스전이 펼쳐집니다. 노말 모드에서는 보스 스킬을 비활성화해 기본 공략과 성장에 집중하고, 하드·도전 모드부터 보스 고유 스킬과 상단 대형 HP 바 기반의 전술 공략이 본격화되도록 설계했습니다.
                   </p>
                 </div>
               </div>
@@ -557,10 +557,10 @@ export default function GearAndTowerClient({
                     난이도 재설계 · 체급 정규화
                   </span>
                   <h3 className="text-lg font-bold text-gray-900">
-                    4단계 난이도 개편 및 1080p 전투 UI
+                    8단계 난이도(노말·하드) 개편 및 1080p 전투 UI
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    0부터 100까지의 숫자 슬라이더였던 기존 난이도를 입문·보통·어려움·지옥 4단계로 개편하고, 단계별 체력과 방어력 배율을 분리해 물리 및 마법 타워의 균형을 맞췄습니다. 또한 일반·네임드·보스의 기초 체급을 정규화하고 1080p 해상도 개편을 적용해 전투 가독성과 난이도 체감을 함께 개선했습니다.
+                    초원·설원·사막·용암 4개 지역을 노말(4단계, 일반 50·네임드 10, 보스 스킬 비활성)과 하드(4단계, 일반 100·네임드 20, 보스 스킬 활성, 최초 클리어 세트 조합법 지급) 총 8단계로 구성하고 체력·방어력 배율을 분리했습니다. 또한 일반·네임드·보스 체급 정규화와 1080p 해상도 개편을 적용해 전투 가독성과 난이도 체감을 함께 끌어올렸습니다.
                   </p>
                 </div>
               </div>
@@ -876,7 +876,7 @@ export default function GearAndTowerClient({
                 <div className="space-y-2 text-sm">
                   <p className="text-gray-600 leading-relaxed">
                     <span className="font-bold text-rose-600 mr-2">[문제]</span>
-                    무장비 입문 테스트에서 전설 장비 확정·업그레이드 영구 할인 같은 고성능 전설 보상과 초반 자원이 겹쳐 후반까지 과도하게 쉽게 풀리는 현상을 발견했습니다.
+                    무장비 노말(푸른 초원) 테스트에서 전설 장비 확정·업그레이드 영구 할인 같은 고성능 전설 보상과 초반 자원이 겹쳐 후반까지 과도하게 쉽게 풀리는 현상을 발견했습니다.
                   </p>
                   <p className="text-gray-700 leading-relaxed">
                     <span className="font-bold text-blue-700 mr-2">[해결]</span>
@@ -951,7 +951,7 @@ export default function GearAndTowerClient({
                 <div className="font-bold text-blue-700">[구현 및 에디터 검증 완료]</div>
                 <ul className="list-disc pl-5 space-y-1.5 text-gray-700 leading-relaxed">
                   <li>전투 및 특성 3웨이브 튜토리얼과 대기실 8단계 안내 투어 연결 완료</li>
-                  <li>대장간 장비 강화, 확장성 기반 선택형 타워 덱, 동등 티어 세트 장비 완료</li>
+                  <li>대장간 장비 강화, 확장성 기반 선택형 타워 덱, 12종 2축 세트 장비 및 하드 조합법 해금 완료</li>
                   <li>보스 대형 체력 바와 실드 바, 전술 버프 화면, 세트 도감 및 몬스터 도감 완료</li>
                   <li>훈련소 DPS 측정기, 한영 실시간 전환, Beta_V0.3.0 표기 및 콘솔 0에러</li>
                 </ul>

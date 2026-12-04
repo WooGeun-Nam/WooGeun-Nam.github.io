@@ -766,6 +766,13 @@ export default function GearAndTowerClient({
                   씬과 프리팹 내 UI 텍스트 컴포넌트의 번역 키 연결 여부와 테이블 공백을 파이썬 스크립트로 자동 점검해 누락을 방지했습니다.
                 </p>
               </div>
+              <div className="w-full p-5 rounded-2xl bg-gray-50 border border-gray-200 space-y-2 shadow-sm">
+                <div className="text-xs font-bold text-blue-600">GameJsonDatabase · 데이터 보안</div>
+                <h3 className="text-base font-bold text-gray-900">빌드 데이터 통합 패킹 및 변조 방지 개선</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  마스터 JSON 7종과 플랫폼 설정을 전용 ScriptableObject(GameJsonDatabase)로 분리해 Unity 바이너리 아카이브에 통합 패킹하도록 개선했습니다. 이를 통해 빌드 시 데이터 누락을 원천 차단하고, 평문 JSON의 외부 노출로 인한 임의 수치 변조를 방지했습니다.
+                </p>
+              </div>
             </div>
           </section>
 

@@ -37,24 +37,44 @@ export default function PortfolioHome() {
               alt: "Gear & Tower - 대기실 허브",
             },
             {
-              src: "/images/gearandtower/armory-equip.png",
-              alt: "Gear & Tower - 무기고 장비 & 강화",
+              src: "/images/gearandtower/armory-enhance.png",
+              alt: "Gear & Tower - 무기고 장비 & +5 강화",
+            },
+            {
+              src: "/images/gearandtower/relic-engrave.png",
+              alt: "Gear & Tower - 장신구 유물 각인",
+            },
+            {
+              src: "/images/gearandtower/codex-set.png",
+              alt: "Gear & Tower - 세트 효과 도감",
             },
             {
               src: "/images/gearandtower/training.png",
               alt: "Gear & Tower - 훈련소 피해량 측정",
             },
             {
-              src: "/images/gearandtower/ingame.png",
-              alt: "Gear & Tower - 1080p 인게임 전투",
+              src: "/images/gearandtower/scout-merchant.png",
+              alt: "Gear & Tower - 스카우트 · 유랑상인 & DPS 분석",
             },
             {
-              src: "/images/gearandtower/boss.png",
-              alt: "Gear & Tower - 20웨이브 테마 보스전",
+              src: "/images/gearandtower/boss-hud.png",
+              alt: "Gear & Tower - 20웨이브 보스전 & 좌상단 버프 HUD",
+            },
+            {
+              src: "/images/gearandtower/boss-shield-hud.png",
+              alt: "Gear & Tower - 보스 보호막(쉴드바) 기믹",
             },
             {
               src: "/images/gearandtower/constellation.png",
               alt: "Gear & Tower - 장기 특성 트리",
+            },
+            {
+              src: "/images/gearandtower/gate-difficulty-hard.png",
+              alt: "Gear & Tower - 성문 8단계 난이도 선택",
+            },
+            {
+              src: "/images/gearandtower/stage-clear.png",
+              alt: "Gear & Tower - 스테이지 승리 결과 정산",
             },
             {
               src: "/images/tinyjourney/combat.png",
@@ -462,8 +482,8 @@ export default function PortfolioHome() {
             </p>
             <p className="text-sm text-gray-800 mt-1">
               1인 프로젝트 RogueTower를 베타 출시한 뒤 스팀 정식 출시를 목표로
-              Gear &amp; Tower v0.3.0으로 전면 리뉴얼하며, 확장 가능한 전투 구조
-              정리, 엑셀 데이터 통합 관리, 한국어와 영어 다국어 지원을
+              Gear &amp; Tower v0.3.1으로 전면 리뉴얼하며, 확장 가능한 전투 구조
+              정리, 엑셀 데이터(1,246키) 단일 원천화, 한국어와 영어 실시간 전환을
               구현했습니다.
             </p>
             <p className="text-sm text-gray-800 mt-1">
@@ -527,10 +547,10 @@ export default function PortfolioHome() {
                 게임 개발 프로젝트
               </h4>
 
-              {/* Gear & Tower (v0.3.0) */}
+              {/* Gear & Tower (v0.3.1) */}
               <div className="mb-6">
                 <h5 className="text-lg font-semibold">
-                  Gear &amp; Tower v0.3.0 (2D 로그라이트 타워 디펜스, Unity, 1인
+                  Gear &amp; Tower v0.3.1 (2D 로그라이트 타워 디펜스, Unity, 1인
                   개발)
                 </h5>
                 <ul className="list-disc list-inside text-sm text-gray-700 space-y-1 mt-1">

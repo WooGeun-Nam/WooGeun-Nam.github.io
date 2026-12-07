@@ -108,12 +108,12 @@ export default function GearAndTowerClient({
   ];
 
   const excelSheets = [
-    { sheet: "Localization (다국어 텍스트)", rows: "692행 / 692키", target: "한국어와 영어 실시간 전환 JSON 테이블" },
+    { sheet: "Localization (다국어 텍스트)", rows: "1,246행 / 1,246키", target: "전 도메인·UI·몬스터 도감·보상·튜토리얼 한/영 실시간 JSON 테이블" },
     { sheet: "Equipments (장비 데이터)", rows: "122행", target: "장비 능력치, 등급, 아이콘, 다국어 설명 데이터" },
     { sheet: "EquipmentSets (세트 효과)", rows: "12행", target: "2축(공격 형태·데미지 속성) 12종 세트 시너지 데이터" },
     { sheet: "AbyssNodes (특성 트리 노드)", rows: "30행", target: "4계열 장기 특성 트리 노드 효과 및 비용 데이터" },
     { sheet: "EnemyScaling (웨이브 성장)", rows: "26행", target: "웨이브별 체력·방어력 배율 및 도전 모드 계단식 곡선" },
-    { sheet: "Enemies (몬스터 20종)", rows: "20행", target: "테마 몬스터 및 보스 종족값(bstBudget) 데이터" },
+    { sheet: "Enemies (몬스터 21종)", rows: "21행", target: "테마 몬스터 20종(BST) + 킹 슬라임 및 도감 정렬 순서(CodexOrder)" },
     { sheet: "Upgrades (공방 강화)", rows: "13행", target: "전투 중 물리·마법 업그레이드 수치 데이터" },
     { sheet: "StoryDialogue (스토리 대사)", rows: "8행", target: "대사 테이블 (출시 우선순위 조정으로 미배치)" },
     { sheet: "Towers (타워 6종)", rows: "6행", target: "타워 6종 2축 분류(AttackCategory×DamageType) 및 기본 스탯" },
@@ -316,7 +316,7 @@ export default function GearAndTowerClient({
             <header className="space-y-1">
               <span className="text-xs font-bold text-blue-600">02 / 전후 화면 비교</span>
               <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
-                전후 화면 비교 (v0.2.4 -&gt; v0.3.0)
+                전후 화면 비교 (v0.2.4 -&gt; v0.3.1)
               </h2>
             </header>
             <BeforeAfterSlider />
@@ -375,6 +375,27 @@ export default function GearAndTowerClient({
                   </p>
                 </div>
               </div>
+
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
+                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
+                  <ImgPrefixed
+                    src="/images/gearandtower/codex-set.png"
+                    alt="세트 효과 도감 및 보유 현황 UI"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
+                    세트 도감 (v0.3.1)
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    12종 고대 세트 도감과 보유 현황 추적
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    용암지대(노말) 정복 이후 해금되는 세트 도감 탭에서 해금된 조합법의 세트 능력치와 부위별 장비 보유·장착 상태를 실시간으로 확인할 수 있습니다. 미해금 조합법은 하드 난이도 최초 클리어와 도전 모드 고대 레시피 문서를 통해 수집할 수 있습니다.
+                  </p>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -407,6 +428,48 @@ export default function GearAndTowerClient({
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
                     전설·장신구를 배제한 일반~서사 장비 조합 2·3·5피스 12종 세트를 구성하고, 공격 형태(근접·원거리)와 데미지 속성(물리·마법·복합 50% 분배) 2축을 독립 연산하도록 설계했습니다. 노말 최종 지역 정복 후 세트 도감이 열리며 하드 스테이지 최초 클리어마다 미해금 조합법을 1종씩 확정 획득하고 대장간 강화와 연계해 성장할 수 있습니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
+                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
+                  <ImgPrefixed
+                    src="/images/gearandtower/armory-enhance.png"
+                    alt="대장간 장비 강화 UI"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
+                    장비 강화 (v0.3.1)
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    대장간 +5강 장비 강화 및 스탯 배율 연동
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    심연 주화와 중복 장비로 얻은 심연의 가루를 소모해 무기·방어구를 최대 +5강까지 강화할 수 있습니다(실패 시 장비 보존). 강화 단계에 따라 장비 기본 옵션과 세트 시너지 배율이 함께 상승하며, 필터·정렬 탭으로 장착 장비를 손쉽게 관리할 수 있습니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
+                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
+                  <ImgPrefixed
+                    src="/images/gearandtower/relic-engrave.png"
+                    alt="장신구 특수 효과 각인 UI"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
+                    유물 계승 (v0.3.1)
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    장신구 특수 효과 각인 (유물 스왑)
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    장비 스탯과 고유 유물 효과를 분리해 원하는 조합을 만들 수 있는 각인 시스템입니다. 용암지대(노말) 정복 후 해금되며, 보유 중인 장신구의 특수 효과(전투의 북, 피의 계약서, 토끼의 징표 등 10여 종)를 장착 중인 장신구에 자유롭게 계승할 수 있습니다.
                   </p>
                 </div>
               </div>
@@ -491,6 +554,27 @@ export default function GearAndTowerClient({
               <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
                 <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
                   <ImgPrefixed
+                    src="/images/gearandtower/scout-merchant.png"
+                    alt="다음 웨이브 스카우트 배너, 방랑 상인, DPS 미터기"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
+                    전술 판단 &amp; 편의성 (v0.3.1)
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    웨이브 스카우트 · 방랑 상인 · 실시간 DPS 미터기
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    보상 화면 상단의 스카우트 배너로 다음 웨이브 적 속성과 심연 정수 지급을 예고하고, 하단의 방랑 상인으로 골드를 SP·타워 코스트·보호막·리롤 토큰과 교환할 수 있습니다. 우측 데미지 분석 패널에서는 타워별 누적 딜량과 점유율을 실시간 비교해 다음 빌드 판단에 활용할 수 있습니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
+                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
+                  <ImgPrefixed
                     src="/images/gearandtower/constellation.png"
                     alt="4갈래 선택형 특성 트리"
                     className="w-full h-full object-contain"
@@ -526,8 +610,8 @@ export default function GearAndTowerClient({
               <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
                 <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
                   <ImgPrefixed
-                    src="/images/gearandtower/boss.png"
-                    alt="20웨이브 테마 보스전과 상단 대형 체력 바"
+                    src="/images/gearandtower/boss-hud.png"
+                    alt="20웨이브 흑요석 패왕 보스전과 대형 체력바 · 좌상단 버프 HUD"
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -536,10 +620,10 @@ export default function GearAndTowerClient({
                     전투 / RPG 보스전 신설
                   </span>
                   <h3 className="text-lg font-bold text-gray-900">
-                    20웨이브 테마 보스전과 상단 대형 체력 바
+                    20웨이브 테마 보스전 · 상단 대형 HP바 &amp; 좌상단 버프 HUD
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    5웨이브 단위로 네임드 몬스터가 등장하며(노말 10기 / 하드 20기), 20웨이브에는 초원·설원·사막·용암 테마별 보스전이 펼쳐집니다. 노말 모드에서는 보스 스킬을 비활성화해 기본 공략과 성장에 집중하고, 하드·도전 모드부터 보스 고유 스킬과 상단 대형 HP 바 기반의 전술 공략이 본격화되도록 설계했습니다.
+                    5웨이브 단위로 네임드 몬스터가 등장하며(노말 10기 / 하드 20기), 20웨이브에는 초원·설원·사막·용암 테마별 보스전이 펼쳐집니다. 좌상단 버프 HUD(힘의 축복·토끼의 축복·솔로몬의 지혜·피의 계약서·전술 버프)와 상단 대형 보스 HP바를 통해 전투 중 핵심 버프와 보스 공략 상황을 한눈에 파악할 수 있습니다.
                   </p>
                 </div>
               </div>
@@ -547,20 +631,71 @@ export default function GearAndTowerClient({
               <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
                 <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
                   <ImgPrefixed
-                    src="/images/gearandtower/ingame.png"
-                    alt="5단위 네임드 웨이브와 1080p 전투 UI"
+                    src="/images/gearandtower/boss-shield-hud.png"
+                    alt="흑요석 패왕 12% 보호막(쉴드바) 기믹"
                     className="w-full h-full object-contain"
                   />
                 </div>
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
-                    난이도 재설계 · 체급 정규화
+                    보스 고유 기믹 (v0.3.1)
                   </span>
                   <h3 className="text-lg font-bold text-gray-900">
-                    8단계 난이도(노말·하드) 개편 및 1080p 전투 UI
+                    하드 모드 보스 고유 스킬과 보호막(쉴드바) 시각화
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    초원·설원·사막·용암 4개 지역을 노말(4단계, 일반 50·네임드 10, 보스 스킬 비활성)과 하드(4단계, 일반 100·네임드 20, 보스 스킬 활성, 최초 클리어 세트 조합법 지급) 총 8단계로 구성하고 체력·방어력 배율을 분리했습니다. 또한 일반·네임드·보스 체급 정규화와 1080p 해상도 개편을 적용해 전투 가독성과 난이도 체감을 함께 끌어올렸습니다.
+                    하드 및 도전 모드에서는 보스가 주기적으로 타워 기절, 공속·사거리 디버프, 분열 소환, 최대 체력 12% 흑요석 보호막 전개 등 고유 스킬을 발동합니다. 보호막 활성 시 보스 HP바에 전용 쉴드 오버레이와 현재 체력(쉴드량) 수치가 즉시 표시되어 사제 방깎과 SP 스킬 집중 타이밍을 유도합니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
+                    <ImgPrefixed
+                      src="/images/gearandtower/gate-difficulty-normal.png"
+                      alt="성문 노말 난이도 정보 카드"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
+                    <ImgPrefixed
+                      src="/images/gearandtower/gate-difficulty-hard.png"
+                      alt="성문 하드 난이도 정보 카드"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
+                    난이도 재설계 · 성문 UI
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    8단계 난이도(노말·하드) 개편 및 호버 정보 카드
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    초원·설원·사막·용암 4개 지역을 노말(일반 50·네임드 10, 보스 스킬 비활성)과 하드(일반 100·네임드 20, 보스 스킬 활성, 최초 클리어 시 세트 조합법 지급) 총 8단계로 구성했습니다. 성문 출진 패널에서는 지역별 보스, 체력·방어 배율, 권장 장비 등급, 최초 클리어 보상을 마우스 호버로 바로 비교할 수 있습니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
+                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
+                  <ImgPrefixed
+                    src="/images/gearandtower/stage-clear.png"
+                    alt="심연의 용암지대 하드 승리 결과 점수표"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
+                    1080p 결과 정산 (v0.3.1)
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    스테이지 결과 점수표 및 보상·재화 자동 정산
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    클리어 시 1080p 전용 결과 오버레이에서 클리어 난이도, 맵 난이도 점수, 남은 체력, 처치 수, 최종 점수와 함께 드롭 장비(중복 시 심연의 가루 자동 변환) 및 심연의 주화 보상 내역을 즉시 확인할 수 있습니다.
                   </p>
                 </div>
               </div>
@@ -659,7 +794,7 @@ export default function GearAndTowerClient({
                   <tr>
                     <th className="py-3 px-4">대상 모듈</th>
                     <th className="py-3 px-4">개편 전 (v0.2.4)</th>
-                    <th className="py-3 px-4">개편 후 (v0.3.0)</th>
+                    <th className="py-3 px-4">개편 후 (v0.3.1)</th>
                     <th className="py-3 px-4">세부 파일 구성</th>
                   </tr>
                 </thead>
@@ -746,10 +881,10 @@ export default function GearAndTowerClient({
 
             <div className="space-y-4">
               <div className="w-full p-5 rounded-2xl bg-gray-50 border border-gray-200 space-y-2 shadow-sm">
-                <div className="text-xs font-bold text-blue-600">LocalizationManager</div>
-                <h3 className="text-base font-bold text-gray-900">실시간 언어 전환</h3>
+                <div className="text-xs font-bold text-blue-600">LocalizationManager · 단일 원천화</div>
+                <h3 className="text-base font-bold text-gray-900">실시간 언어 전환 및 C# 텍스트 하드코딩 제거</h3>
                 <p className="text-sm text-gray-600 leading-relaxed">
-                  통합 번역 테이블을 기반으로 게임 재시작 없이 한국어와 영어를 즉시 전환하며, 장비와 특성, 세트 설명까지 전 항목을 대응했습니다.
+                  통합 번역 테이블(1,246키)을 기반으로 재시작 없이 한국어·영어를 즉시 전환합니다. 몬스터 도감(MonsterCodexCatalog), 웨이브 보상, 전술 버프, 튜토리얼, 무기고·훈련소·성좌도 등 모든 런타임 UI 문구를 코드에서 분리해 MasterGameData.xlsx로 통합했습니다.
                 </p>
               </div>
               <div className="w-full p-5 rounded-2xl bg-gray-50 border border-gray-200 space-y-2 shadow-sm">
@@ -767,10 +902,10 @@ export default function GearAndTowerClient({
                 </p>
               </div>
               <div className="w-full p-5 rounded-2xl bg-gray-50 border border-gray-200 space-y-2 shadow-sm">
-                <div className="text-xs font-bold text-blue-600">GameJsonDatabase · 데이터 보안</div>
-                <h3 className="text-base font-bold text-gray-900">빌드 데이터 통합 패킹 및 변조 방지 개선</h3>
+                <div className="text-xs font-bold text-blue-600">GameJsonDatabase · RuntimeAssetRegistry</div>
+                <h3 className="text-base font-bold text-gray-900">빌드 데이터 패킹 · 동적 에셋 레지스트리 및 변조 방지</h3>
                 <p className="text-sm text-gray-600 leading-relaxed">
-                  마스터 JSON 7종과 플랫폼 설정을 전용 ScriptableObject(GameJsonDatabase)로 분리해 Unity 바이너리 아카이브에 통합 패킹하도록 개선했습니다. 이를 통해 빌드 시 데이터 누락을 원천 차단하고, 평문 JSON의 외부 노출로 인한 임의 수치 변조를 방지했습니다.
+                  마스터 JSON 7종과 플랫폼 설정을 GameJsonDatabase에 통합 패킹해 평문 JSON 노출을 차단하고, 킹 슬라임 분열체·피라미드 거상 모래폭풍 등 런타임 동적 보스 소환 프리팹도 RuntimeAssetRegistry로 직접 참조해 릴리스 빌드 누락을 방지했습니다.
                 </p>
               </div>
             </div>
@@ -960,7 +1095,7 @@ export default function GearAndTowerClient({
                   <li>전투 및 특성 3웨이브 튜토리얼과 대기실 8단계 안내 투어 연결 완료</li>
                   <li>대장간 장비 강화, 확장성 기반 선택형 타워 덱, 12종 2축 세트 장비 및 하드 조합법 해금 완료</li>
                   <li>보스 대형 체력 바와 실드 바, 전술 버프 화면, 세트 도감 및 몬스터 도감 완료</li>
-                  <li>훈련소 DPS 측정기, 한영 실시간 전환, Beta_V0.3.0 표기 및 콘솔 0에러</li>
+                  <li>훈련소 DPS 측정기, 1,246키 엑셀 기반 한영 실시간 전환, 전수조사 정합성 및 콘솔 0에러·클린 빌드 달성</li>
                 </ul>
               </div>
 

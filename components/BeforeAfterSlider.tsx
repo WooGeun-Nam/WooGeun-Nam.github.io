@@ -19,7 +19,7 @@ const SCENES: ComparisonScene[] = [
     id: "title",
     label: "메인 타이틀",
     beforeTag: "개선 전 · RogueTower (v0.2.4)",
-    afterTag: "개선 후 · Gear & Tower (v0.3.0)",
+    afterTag: "개선 후 · Gear & Tower (v0.3.1)",
     beforeImageSrc: "/Desc/Lobby.png",
     afterImageSrc: "/images/gearandtower/title.png",
     beforeSummary:
@@ -31,7 +31,7 @@ const SCENES: ComparisonScene[] = [
     id: "lobby",
     label: "대기실 허브",
     beforeTag: "개선 전 · RogueTower (v0.2.4)",
-    afterTag: "개선 후 · Gear & Tower (v0.3.0)",
+    afterTag: "개선 후 · Gear & Tower (v0.3.1)",
     beforeImageSrc: "/Desc/WaitingRoom.png",
     afterImageSrc: "/images/gearandtower/lobby-left.png",
     beforeSummary:
@@ -43,7 +43,7 @@ const SCENES: ComparisonScene[] = [
     id: "armory",
     label: "장비 · 무기고",
     beforeTag: "개선 전 · RogueTower (v0.2.4)",
-    afterTag: "개선 후 · Gear & Tower (v0.3.0)",
+    afterTag: "개선 후 · Gear & Tower (v0.3.1)",
     beforeImageSrc: "/Desc/WaitingRoom.png",
     afterImageSrc: "/images/gearandtower/armory-equip.png",
     beforeSummary:
@@ -55,9 +55,9 @@ const SCENES: ComparisonScene[] = [
     id: "ingame",
     label: "전투 화면",
     beforeTag: "개선 전 · RogueTower (v0.2.4)",
-    afterTag: "개선 후 · Gear & Tower (v0.3.0)",
+    afterTag: "개선 후 · Gear & Tower (v0.3.1)",
     beforeImageSrc: "/Desc/IngameUI.png",
-    afterImageSrc: "/images/gearandtower/ingame.png",
+    afterImageSrc: "/images/gearandtower/boss-hud.png",
     beforeSummary:
       "저해상도 타일맵과 단순한 좌하단 상태창, 고정된 타워 슬롯으로 구성된 전투 화면",
     afterSummary:
@@ -67,9 +67,9 @@ const SCENES: ComparisonScene[] = [
     id: "reward",
     label: "웨이브 보상",
     beforeTag: "개선 전 · RogueTower (v0.2.4)",
-    afterTag: "개선 후 · Gear & Tower (v0.3.0)",
+    afterTag: "개선 후 · Gear & Tower (v0.3.1)",
     beforeImageSrc: "/Desc/Perk.png",
-    afterImageSrc: "/images/gearandtower/reward.png",
+    afterImageSrc: "/images/gearandtower/scout-merchant.png",
     beforeSummary:
       "텍스트 위주의 단색 보상 카드 구성으로 다시 뽑기나 전장 확인 기능이 없는 화면",
     afterSummary:
@@ -79,7 +79,7 @@ const SCENES: ComparisonScene[] = [
     id: "codex",
     label: "도감 UI",
     beforeTag: "개선 전 · RogueTower (v0.2.4)",
-    afterTag: "개선 후 · Gear & Tower (v0.3.0)",
+    afterTag: "개선 후 · Gear & Tower (v0.3.1)",
     beforeImageSrc: "/Desc/Collect.png",
     afterImageSrc: "/images/gearandtower/codex-equip.png",
     beforeSummary:
@@ -100,7 +100,7 @@ export default function BeforeAfterSlider() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h3 className="text-base font-bold text-gray-900">
-            리뉴얼 전후 화면 비교 (v0.2.4 -&gt; v0.3.0)
+            리뉴얼 전후 화면 비교 (v0.2.4 -&gt; v0.3.1)
           </h3>
           <p className="text-xs text-gray-600 mt-0.5">
             장면을 선택한 뒤 중앙 슬라이더를 좌우로 움직여 UI 변화를 비교할 수 있습니다.

@@ -77,6 +77,14 @@ export default function PortfolioHome() {
               alt: "Gear & Tower - 스테이지 승리 결과 정산",
             },
             {
+              src: "/images/gearandtower/tutorial-combat.png",
+              alt: "Gear & Tower - 실전 연계 전투 튜토리얼",
+            },
+            {
+              src: "/images/gearandtower/tutorial-waitingroom.png",
+              alt: "Gear & Tower - 8단계 대기실 거점 튜토리얼",
+            },
+            {
               src: "/images/tinyjourney/combat.png",
               alt: "TinyJourney - 던전 전투",
             },
@@ -483,7 +491,7 @@ export default function PortfolioHome() {
             <p className="text-sm text-gray-800 mt-1">
               1인 프로젝트 RogueTower를 베타 출시한 뒤 스팀 정식 출시를 목표로
               Gear &amp; Tower v0.3.1으로 전면 리뉴얼하며, 확장 가능한 전투 구조
-              정리, 엑셀 데이터(1,246키) 단일 원천화, 한국어와 영어 실시간 전환을
+              정리, 엑셀 데이터(1,249키) 단일 원천화, 한국어와 영어 실시간 전환을
               구현했습니다.
             </p>
             <p className="text-sm text-gray-800 mt-1">

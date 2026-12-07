@@ -94,6 +94,7 @@ export default function GearAndTowerClient({
     { id: "plan-armory", tag: "무기고와 훈련소" },
     { id: "plan-ingame", tag: "단기 보상과 특성 트리" },
     { id: "plan-wave", tag: "웨이브와 도전 모드" },
+    { id: "plan-tutorial", tag: "튜토리얼 개선" },
   ];
 
   const techToc = [
@@ -154,7 +155,7 @@ export default function GearAndTowerClient({
   ];
 
   const excelSheets = [
-    { sheet: "Localization (다국어 텍스트)", rows: "1,246행 / 1,246키", target: "전 도메인·UI·몬스터 도감·보상·튜토리얼 한/영 실시간 JSON 테이블" },
+    { sheet: "Localization (다국어 텍스트)", rows: "1,249행 / 1,249키", target: "전 도메인·UI·몬스터 도감·보상·튜토리얼 한/영 실시간 JSON 테이블" },
     { sheet: "Equipments (장비 데이터)", rows: "122행", target: "장비 능력치, 등급, 아이콘, 다국어 설명 데이터" },
     { sheet: "EquipmentSets (세트 효과)", rows: "12행", target: "2축(공격 형태·데미지 속성) 12종 세트 시너지 데이터" },
     { sheet: "AbyssNodes (특성 트리 노드)", rows: "30행", target: "4계열 장기 특성 트리 노드 효과 및 비용 데이터" },
@@ -718,6 +719,58 @@ export default function GearAndTowerClient({
             </div>
           </section>
 
+          <hr className="border-gray-200/80" />
+
+          {/* 07. 튜토리얼 개선 */}
+          <section id="plan-tutorial" className="scroll-mt-14 space-y-6">
+            <header className="space-y-1">
+              <span className="text-xs font-bold text-blue-600">07 / 튜토리얼 개선</span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+                튜토리얼 개선
+              </h2>
+            </header>
+
+            <div className="space-y-5">
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/tutorial-combat.png"
+                  alt="실전 연계 3웨이브 전투 튜토리얼"
+                  onZoom={setZoomImage}
+                />
+                <div className="space-y-2">
+                  <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
+                    전투 튜토리얼 (v0.3.1)
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    실전 연계 3웨이브 전투 튜토리얼
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    단순 텍스트 나열 대신 타워 배치, 강화, 웨이브 보상, 성좌 코어 공명, 보스전 등 핵심 시스템을 실제 게임 이벤트와 연결해 단계별로 익히도록 개편했습니다. 강조 스포트라이트로 시선을 집중시키고 하단 UI 접기, 맵 확대·이동, 데미지 미터기까지 자연스럽게 학습할 수 있습니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/tutorial-waitingroom.png"
+                  alt="8단계 대기실 거점 안내 투어"
+                  onZoom={setZoomImage}
+                />
+                <div className="space-y-2">
+                  <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
+                    대기실 튜토리얼 (v0.3.1)
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    8단계 대기실 거점 안내 투어
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    전투 튜토리얼을 마치면 대기실로 이동해 상단 2종 재화와 무기고, 훈련소, 상점, 도감, 성좌 제단, 성문을 순서대로 안내하는 8단계 투어가 이어집니다. 무기고와 성좌 직접 조작 실습을 함께 구성해 새로 추가된 성장 시스템을 부담 없이 익힐 수 있도록 설계했습니다.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* 하단 탭 전환 배너 */}
           <div className="p-6 bg-gradient-to-r from-blue-50/70 to-indigo-50/40 border border-blue-200/80 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
@@ -933,7 +986,7 @@ export default function GearAndTowerClient({
                 <div className="text-xs font-bold text-blue-600">LocalizationManager · 단일 원천화</div>
                 <h3 className="text-base font-bold text-gray-900">실시간 언어 전환 및 C# 텍스트 하드코딩 제거</h3>
                 <p className="text-sm text-gray-600 leading-relaxed">
-                  통합 번역 테이블(1,246키)을 기반으로 재시작 없이 한국어·영어를 즉시 전환합니다. 몬스터 도감(MonsterCodexCatalog), 웨이브 보상, 전술 버프, 튜토리얼, 무기고·훈련소·성좌도 등 모든 런타임 UI 문구를 코드에서 분리해 MasterGameData.xlsx로 통합했습니다.
+                  통합 번역 테이블(1,249키)을 기반으로 재시작 없이 한국어·영어를 즉시 전환합니다. 몬스터 도감(MonsterCodexCatalog), 웨이브 보상, 전술 버프, 튜토리얼, 무기고·훈련소·성좌도 등 모든 런타임 UI 문구를 코드에서 분리해 MasterGameData.xlsx로 통합했습니다.
                 </p>
               </div>
               <div className="w-full p-5 rounded-2xl bg-gray-50 border border-gray-200 space-y-2 shadow-sm">
@@ -956,6 +1009,58 @@ export default function GearAndTowerClient({
                 <p className="text-sm text-gray-600 leading-relaxed">
                   마스터 JSON 7종과 플랫폼 설정을 GameJsonDatabase에 통합 패킹해 평문 JSON 노출을 차단하고, 킹 슬라임 분열체·피라미드 거상 모래폭풍 등 런타임 동적 보스 소환 프리팹도 RuntimeAssetRegistry로 직접 참조해 릴리스 빌드 누락을 방지했습니다.
                 </p>
+              </div>
+            </div>
+          </section>
+
+          <hr className="border-gray-200/80" />
+
+          {/* 07. 튜토리얼 개선 */}
+          <section id="plan-tutorial" className="scroll-mt-14 space-y-6">
+            <header className="space-y-1">
+              <span className="text-xs font-bold text-blue-600">07 / 튜토리얼 개선</span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+                튜토리얼 개선
+              </h2>
+            </header>
+
+            <div className="space-y-5">
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/tutorial-combat.png"
+                  alt="실전 연계 3웨이브 전투 튜토리얼"
+                  onZoom={setZoomImage}
+                />
+                <div className="space-y-2">
+                  <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
+                    전투 튜토리얼 (v0.3.1)
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    실전 연계 3웨이브 전투 튜토리얼
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    단순 텍스트 나열 대신 타워 배치, 강화, 웨이브 보상, 성좌 코어 공명, 보스전 등 핵심 시스템을 실제 게임 이벤트와 연결해 단계별로 익히도록 개편했습니다. 강조 스포트라이트로 시선을 집중시키고 하단 UI 접기, 맵 확대·이동, 데미지 미터기까지 자연스럽게 학습할 수 있습니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/tutorial-waitingroom.png"
+                  alt="8단계 대기실 거점 안내 투어"
+                  onZoom={setZoomImage}
+                />
+                <div className="space-y-2">
+                  <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
+                    대기실 튜토리얼 (v0.3.1)
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    8단계 대기실 거점 안내 투어
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    전투 튜토리얼을 마치면 대기실로 이동해 상단 2종 재화와 무기고, 훈련소, 상점, 도감, 성좌 제단, 성문을 순서대로 안내하는 8단계 투어가 이어집니다. 무기고와 성좌 직접 조작 실습을 함께 구성해 새로 추가된 성장 시스템을 부담 없이 익힐 수 있도록 설계했습니다.
+                  </p>
+                </div>
               </div>
             </div>
           </section>
@@ -1167,7 +1272,7 @@ export default function GearAndTowerClient({
                   </p>
                   <p className="text-gray-700 leading-relaxed">
                     <span className="font-bold text-blue-700 mr-2">[해결]</span>
-                    50여 스크립트와 도감 데이터에 흩어져 있던 런타임 UI 문구를 코드에서 분리해 <code className="font-mono text-xs">MasterGameData.xlsx</code>(1,246키) 기반 테이블로 전면 데이터화했습니다. 스크립트는 키 조회(<code className="font-mono text-xs">LocalizationManager</code>)로 문구를 바인딩하는 구조로 통일해 한/영 실시간 전환과 유지보수 효율을 함께 확보했습니다.
+                    50여 스크립트와 도감 데이터에 흩어져 있던 런타임 UI 문구를 코드에서 분리해 <code className="font-mono text-xs">MasterGameData.xlsx</code>(1,249키) 기반 테이블로 전면 데이터화했습니다. 스크립트는 키 조회(<code className="font-mono text-xs">LocalizationManager</code>)로 문구를 바인딩하는 구조로 통일해 한/영 실시간 전환과 유지보수 효율을 함께 확보했습니다.
                   </p>
                 </div>
               </div>
@@ -1225,7 +1330,7 @@ export default function GearAndTowerClient({
                   <li>대장간 장비 강화, 확장성 기반 선택형 타워 덱, 12종 2축 세트 장비 및 하드 조합법 해금 완료</li>
                   <li>보스 대형 체력 바와 실드 바, 전술 버프 화면, 세트 도감 및 몬스터 도감 완료</li>
                   <li>장신구 특수 효과 각인, 세이브 암호화·자동 백업, 12종 배경음 볼륨 균일화 완료</li>
-                  <li>훈련소 DPS 측정기, 1,246키 엑셀 기반 한영 실시간 전환, 번역 데이터화 및 콘솔 0에러·클린 빌드 달성</li>
+                  <li>훈련소 DPS 측정기, 1,249키 엑셀 기반 한영 실시간 전환, 번역 데이터화 및 콘솔 0에러·클린 빌드 달성</li>
                 </ul>
               </div>
 

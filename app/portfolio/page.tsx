@@ -42,7 +42,7 @@ export default function PortfolioHome() {
             },
             {
               src: "/images/gearandtower/relic-engrave.png",
-              alt: "Gear & Tower - 장신구 유물 각인",
+              alt: "Gear & Tower - 장신구 특수 효과 각인",
             },
             {
               src: "/images/gearandtower/codex-set.png",
@@ -105,7 +105,7 @@ export default function PortfolioHome() {
             {/* 게임 클라이언트 프로젝트 */}
             <h3 className="text-2xl font-bold mb-6">Game Projects</h3>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {/* Gear & Tower (v0.3.0) */}
+              {/* Gear & Tower (v0.3.1) */}
               <Link
                 href="/projects/gearandtower"
                 className="group block rounded-xl border-2 border-blue-200 bg-white p-6 shadow-sm transition-all

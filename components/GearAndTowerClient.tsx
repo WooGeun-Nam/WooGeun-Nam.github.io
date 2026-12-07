@@ -19,14 +19,60 @@ function normalizeTab(tab?: GearAndTowerTab): ActiveGearTab {
   return tab;
 }
 
+function ZoomableImage({
+  src,
+  alt,
+  caption,
+  onZoom,
+}: {
+  src: string;
+  alt: string;
+  caption?: string;
+  onZoom: (img: { src: string; alt: string }) => void;
+}) {
+  return (
+    <div className="space-y-1.5">
+      <button
+        type="button"
+        onClick={() => onZoom({ src, alt })}
+        className="group relative block w-full aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+      >
+        <ImgPrefixed
+          src={src}
+          alt={alt}
+          className="w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+        />
+        <span className="pointer-events-none absolute right-2.5 bottom-2.5 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
+          클릭하여 크게 보기
+        </span>
+      </button>
+      {caption && (
+        <p className="text-xs font-medium text-gray-500 text-center">{caption}</p>
+      )}
+    </div>
+  );
+}
+
 export default function GearAndTowerClient({
   initialTab = "overview",
 }: GearAndTowerClientProps) {
   const [activeTab, setActiveTab] = useState<ActiveGearTab>(normalizeTab(initialTab));
+  const [zoomImage, setZoomImage] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
     setActiveTab(normalizeTab(initialTab));
   }, [initialTab]);
+
+  useEffect(() => {
+    if (!zoomImage) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setZoomImage(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [zoomImage]);
 
   const handleTabChange = (tabId: ActiveGearTab) => {
     setActiveTab(tabId);
@@ -333,15 +379,13 @@ export default function GearAndTowerClient({
               </h2>
             </header>
 
-            <div className="space-y-4">
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/lobby-right.png"
-                    alt="상호작용 대기실과 튜토리얼"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+            <div className="space-y-5">
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/lobby-right.png"
+                  alt="상호작용 대기실과 튜토리얼"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
                     출격 대기실
@@ -355,14 +399,12 @@ export default function GearAndTowerClient({
                 </div>
               </div>
 
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/codex-monster.png"
-                    alt="몬스터 도감 및 세트 도감 추가"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/codex-monster.png"
+                  alt="몬스터 도감 및 세트 도감 추가"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
                     신규 도감 시스템
@@ -376,14 +418,12 @@ export default function GearAndTowerClient({
                 </div>
               </div>
 
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/codex-set.png"
-                    alt="세트 효과 도감 및 보유 현황 UI"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/codex-set.png"
+                  alt="세트 효과 도감 및 보유 현황 UI"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
                     세트 도감 (v0.3.1)
@@ -410,15 +450,13 @@ export default function GearAndTowerClient({
               </h2>
             </header>
 
-            <div className="space-y-4">
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/armory-equip.png"
-                    alt="동등 티어 세트와 장비 강화"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+            <div className="space-y-5">
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/armory-equip.png"
+                  alt="동등 티어 세트와 장비 강화"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
                     장기 성장
@@ -432,14 +470,12 @@ export default function GearAndTowerClient({
                 </div>
               </div>
 
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/armory-enhance.png"
-                    alt="대장간 장비 강화 UI"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/armory-enhance.png"
+                  alt="대장간 장비 강화 UI"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
                     장비 강화 (v0.3.1)
@@ -448,40 +484,36 @@ export default function GearAndTowerClient({
                     대장간 +5강 장비 강화 및 스탯 배율 연동
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    심연 주화와 중복 장비로 얻은 심연의 가루를 소모해 무기·방어구를 최대 +5강까지 강화할 수 있습니다(실패 시 장비 보존). 강화 단계에 따라 장비 기본 옵션과 세트 시너지 배율이 함께 상승하며, 필터·정렬 탭으로 장착 장비를 손쉽게 관리할 수 있습니다.
+                    심연 주화와 중복 장비로 얻은 심연의 가루를 소모해 일반~서사 무기·방어구를 최대 +5강까지 강화할 수 있습니다(실패 시 장비 보존, 전설 등급은 완성형 티어로 강화 제외). 강화 단계에 따라 장비 기본 옵션과 세트 시너지 배율이 함께 상승하며, 필터·정렬 탭으로 장착 장비를 손쉽게 관리할 수 있습니다.
                   </p>
                 </div>
               </div>
 
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/relic-engrave.png"
-                    alt="장신구 특수 효과 각인 UI"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/relic-engrave.png"
+                  alt="장신구 특수 효과 각인 UI"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
-                    유물 계승 (v0.3.1)
+                    장신구 각인 (v0.3.1)
                   </span>
                   <h3 className="text-lg font-bold text-gray-900">
-                    장신구 특수 효과 각인 (유물 스왑)
+                    장신구 특수 효과 각인
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    장비 스탯과 고유 유물 효과를 분리해 원하는 조합을 만들 수 있는 각인 시스템입니다. 용암지대(노말) 정복 후 해금되며, 보유 중인 장신구의 특수 효과(전투의 북, 피의 계약서, 토끼의 징표 등 10여 종)를 장착 중인 장신구에 자유롭게 계승할 수 있습니다.
+                    장신구의 기본 능력치와 특수 효과를 분리해 원하는 조합을 만들 수 있는 각인 시스템입니다. 용암지대(노말) 정복 후 해금되며, 보유 중인 장신구의 특수 효과(전투의 북, 피의 계약서, 토끼의 징표 등 10여 종)를 장착 중인 장신구에 자유롭게 적용할 수 있습니다.
                   </p>
                 </div>
               </div>
 
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/armory-deck.png"
-                    alt="선택형 타워 덱 편성"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/armory-deck.png"
+                  alt="선택형 타워 덱 편성"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
                     덱 편성 시스템
@@ -495,14 +527,12 @@ export default function GearAndTowerClient({
                 </div>
               </div>
 
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/training.png"
-                    alt="실시간 데미지 측정 훈련소"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/training.png"
+                  alt="실시간 데미지 측정 훈련소"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
                     신규 시스템 / 훈련소
@@ -529,15 +559,13 @@ export default function GearAndTowerClient({
               </h2>
             </header>
 
-            <div className="space-y-4">
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/reward.png"
-                    alt="전술 카드와 웨이브 보상"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+            <div className="space-y-5">
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/reward.png"
+                  alt="전술 카드와 웨이브 보상"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
                     단기 빌드 보상
@@ -551,14 +579,12 @@ export default function GearAndTowerClient({
                 </div>
               </div>
 
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/scout-merchant.png"
-                    alt="다음 웨이브 스카우트 배너, 방랑 상인, DPS 미터기"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/scout-merchant.png"
+                  alt="다음 웨이브 스카우트 배너, 방랑 상인, DPS 미터기"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
                     전술 판단 &amp; 편의성 (v0.3.1)
@@ -572,14 +598,12 @@ export default function GearAndTowerClient({
                 </div>
               </div>
 
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/constellation.png"
-                    alt="4갈래 선택형 특성 트리"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/constellation.png"
+                  alt="4갈래 선택형 특성 트리"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
                     장기 특성 축
@@ -606,15 +630,13 @@ export default function GearAndTowerClient({
               </h2>
             </header>
 
-            <div className="space-y-4">
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/boss-hud.png"
-                    alt="20웨이브 흑요석 패왕 보스전과 대형 체력바 · 좌상단 버프 HUD"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+            <div className="space-y-5">
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/boss-hud.png"
+                  alt="20웨이브 흑요석 패왕 보스전과 대형 체력바 · 좌상단 버프 HUD"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
                     전투 / RPG 보스전 신설
@@ -628,65 +650,59 @@ export default function GearAndTowerClient({
                 </div>
               </div>
 
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/boss-shield-hud.png"
-                    alt="흑요석 패왕 12% 보호막(쉴드바) 기믹"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/boss-shield-hud.png"
+                  alt="흑요석 패왕 12% 보호막 스킬 예시"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
-                    보스 고유 기믹 (v0.3.1)
+                    보스 고유 스킬 (v0.3.1)
                   </span>
                   <h3 className="text-lg font-bold text-gray-900">
-                    하드 모드 보스 고유 스킬과 보호막(쉴드바) 시각화
+                    하드 · 도전 모드 테마 보스 고유 스킬
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    하드 및 도전 모드에서는 보스가 주기적으로 타워 기절, 공속·사거리 디버프, 분열 소환, 최대 체력 12% 흑요석 보호막 전개 등 고유 스킬을 발동합니다. 보호막 활성 시 보스 HP바에 전용 쉴드 오버레이와 현재 체력(쉴드량) 수치가 즉시 표시되어 사제 방깎과 SP 스킬 집중 타이밍을 유도합니다.
+                    하드 및 도전 모드에서는 4개 지역 보스가 각기 다른 고유 스킬을 발동해 노말 모드와 차별화된 공략을 요구합니다. 초원 보스의 범위 타워 기절 포효, 설원 보스의 공격속도 감소 빙결 강타, 사막 보스의 사거리 감소 모래폭풍 소환, 그리고 예시 화면처럼 용암 보스 흑요석 패왕이 주기적으로 전개하는 최대 체력 12% 흑요석 보호막까지 지역별 기믹에 맞춘 배치가 필요합니다.
                   </p>
                 </div>
               </div>
 
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                    <ImgPrefixed
-                      src="/images/gearandtower/gate-difficulty-normal.png"
-                      alt="성문 노말 난이도 정보 카드"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                    <ImgPrefixed
-                      src="/images/gearandtower/gate-difficulty-hard.png"
-                      alt="성문 하드 난이도 정보 카드"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 space-y-5 shadow-sm">
+                <div className="grid md:grid-cols-2 gap-4">
+                  <ZoomableImage
+                    src="/images/gearandtower/gate-difficulty-normal.png"
+                    alt="성문 노말 난이도 마우스 오버 정보 카드"
+                    caption="노말 난이도 마우스 오버 정보 카드"
+                    onZoom={setZoomImage}
+                  />
+                  <ZoomableImage
+                    src="/images/gearandtower/gate-difficulty-hard.png"
+                    alt="성문 하드 난이도 마우스 오버 정보 카드"
+                    caption="하드 난이도 마우스 오버 정보 카드"
+                    onZoom={setZoomImage}
+                  />
                 </div>
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
                     난이도 재설계 · 성문 UI
                   </span>
                   <h3 className="text-lg font-bold text-gray-900">
-                    8단계 난이도(노말·하드) 개편 및 호버 정보 카드
+                    8단계 난이도(노말·하드) 개편 및 마우스 오버 정보 카드
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    초원·설원·사막·용암 4개 지역을 노말(일반 50·네임드 10, 보스 스킬 비활성)과 하드(일반 100·네임드 20, 보스 스킬 활성, 최초 클리어 시 세트 조합법 지급) 총 8단계로 구성했습니다. 성문 출진 패널에서는 지역별 보스, 체력·방어 배율, 권장 장비 등급, 최초 클리어 보상을 마우스 호버로 바로 비교할 수 있습니다.
+                    초원·설원·사막·용암 4개 지역을 노말(일반 50·네임드 10, 보스 스킬 비활성)과 하드(일반 100·네임드 20, 보스 스킬 활성, 최초 클리어 시 세트 조합법 지급) 총 8단계로 구성했습니다. 성문 출진 패널에서는 지역별 보스, 체력·방어 배율, 권장 장비 등급, 최초 클리어 보상을 마우스 오버로 바로 비교할 수 있습니다.
                   </p>
                 </div>
               </div>
 
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 grid md:grid-cols-[360px_1fr] gap-5 items-center shadow-sm">
-                <div className="aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200">
-                  <ImgPrefixed
-                    src="/images/gearandtower/stage-clear.png"
-                    alt="심연의 용암지대 하드 승리 결과 점수표"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
+                <ZoomableImage
+                  src="/images/gearandtower/stage-clear.png"
+                  alt="심연의 용암지대 하드 승리 결과 점수표"
+                  onZoom={setZoomImage}
+                />
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">
                     1080p 결과 정산 (v0.3.1)
@@ -695,7 +711,7 @@ export default function GearAndTowerClient({
                     스테이지 결과 점수표 및 보상·재화 자동 정산
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    클리어 시 1080p 전용 결과 오버레이에서 클리어 난이도, 맵 난이도 점수, 남은 체력, 처치 수, 최종 점수와 함께 드롭 장비(중복 시 심연의 가루 자동 변환) 및 심연의 주화 보상 내역을 즉시 확인할 수 있습니다.
+                    클리어 시 1080p 전용 결과 오버레이에서 클리어 난이도, 남은 체력, 처치 수, 최종 점수와 함께 드롭 장비(중복 시 심연의 가루 자동 변환) 및 심연의 주화 보상 내역을 즉시 확인할 수 있습니다.
                   </p>
                 </div>
               </div>
@@ -739,7 +755,7 @@ export default function GearAndTowerClient({
                 클라이언트 구조 &amp; 데이터 파이프라인
               </span>
             </div>
-            <div className="grid md:grid-cols-3 gap-4 pt-1">
+            <div className="grid sm:grid-cols-2 gap-4 pt-1">
               <div className="p-4 sm:p-5 rounded-xl bg-white border border-gray-200 space-y-1.5">
                 <span className="text-sm sm:text-base font-bold text-gray-900 block">대형 스크립트 분할</span>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -750,6 +766,12 @@ export default function GearAndTowerClient({
                 <span className="text-sm sm:text-base font-bold text-gray-900 block">전투 이벤트와 연산 최적화</span>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                   조건문을 제거해 이벤트와 효과 모듈을 독립 연결하고 비활성 컴포넌트 연산 중단
+                </p>
+              </div>
+              <div className="p-4 sm:p-5 rounded-xl bg-white border border-gray-200 space-y-1.5">
+                <span className="text-sm sm:text-base font-bold text-gray-900 block">전투 상태 안정화 · 세이브 보안</span>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  공격 코루틴 중복 차단, 세이브 암호화·자동 백업, 튜토리얼 격리 및 배경음 볼륨 균일화 구축
                 </p>
               </div>
               <div className="p-4 sm:p-5 rounded-xl bg-white border border-gray-200 space-y-1.5">
@@ -784,7 +806,7 @@ export default function GearAndTowerClient({
                 대형 스크립트 역할 분할
               </h2>
               <p className="text-sm text-gray-600">
-                인스펙터 직렬화 참조(GUID)를 유지한 채 도감, 훈련소, 대기실, 특성 트리, 타워, 보상 등 비대해진 스크립트를 역할별 파일(partial class)로 분리했습니다.
+                인스펙터 직렬화 참조(GUID)를 유지한 채 도감, 훈련소, 대기실, 특성 트리, 타워, 보상 등 비대해진 스크립트(전체 219개 `.cs` 규모)를 역할별 파일(partial class)로 분리했습니다.
               </p>
             </header>
 
@@ -839,6 +861,33 @@ export default function GearAndTowerClient({
                 </h3>
                 <p className="text-sm text-gray-700 leading-relaxed">
                   발사 시점 스탯을 불변 구조체(<strong>AttackPayload</strong>)로 전달해 타워 파괴 후 참조 오류를 차단하고, 합연산 버킷과 독립 곱연산을 분리(<strong>DamageCalculator</strong>)했습니다. 또한 비활성 오라와 전술 버프 컴포넌트는 대기 상태에서 업데이트를 중단(<code className="font-mono text-xs">enabled = false</code>)해 불필요한 프레임 부하를 제거했습니다.
+                </p>
+              </div>
+
+              <div className="w-full p-6 rounded-2xl bg-gray-50 border border-gray-200 space-y-2.5 shadow-sm">
+                <h3 className="text-lg font-bold text-gray-900">
+                  타워 공격 코루틴 중복 차단과 타겟 소실 처리
+                </h3>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  <code className="font-mono text-xs">ChangeState()</code>가 빠르게 재호출될 때 이전 공격 코루틴이 겹쳐 비정상 속도로 연타되던 문제를 상태 전환 횟수(<code className="font-mono text-xs">_stateGeneration</code>) 비교 로직(<code className="font-mono text-xs">RunStateCoroutine</code>)으로 원천 차단했습니다. 또한 공격 선딜(<code className="font-mono text-xs">AttackHitRatio</code>) 중 광역 타워 처치 등으로 단일 타워의 대상이 사라지면 즉시 최선두 적(<code className="font-mono text-xs">CurrentWaypointIndex</code>)을 재탐색·회전하거나 탐색 상태로 조기 복귀해 타겟 소실 문제를 해결했고, <code className="font-mono text-xs">TransparencySortMode.CustomAxis (0, 1, 0)</code>으로 Y축 타워 겹침 순서를 교정했습니다.
+                </p>
+              </div>
+
+              <div className="w-full p-6 rounded-2xl bg-gray-50 border border-gray-200 space-y-2.5 shadow-sm">
+                <h3 className="text-lg font-bold text-gray-900">
+                  세이브 암호화 · 자동 백업 및 튜토리얼 격리
+                </h3>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  <strong>SaveFileUtility</strong>에 AES-256-CBC 암호화 및 HMAC-SHA256 위변조 검증, 임시 파일 교체 방식의 안전한 저장, 최근 5개 자동 백업·복구를 적용하고 계정 설정(<code className="font-mono text-xs">options.json</code>)과 기기 화면 설정(<code className="font-mono text-xs">local/deviceOptions.json</code>)을 분리했습니다. 튜토리얼 세션은 <code className="font-mono text-xs">IsTutorialSession</code>과 <code className="font-mono text-xs">IsTutorialEquipmentBypass</code>로 대기실 난이도·장착 장비·커스텀 덱 영향이 섞이지 않도록 완전히 격리했습니다.
+                </p>
+              </div>
+
+              <div className="w-full p-6 rounded-2xl bg-gray-50 border border-gray-200 space-y-2.5 shadow-sm">
+                <h3 className="text-lg font-bold text-gray-900">
+                  전투 · UI 편의성 개선 및 배경음 볼륨 균일화
+                </h3>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  <strong>InGameDamageMeter</strong>를 <code className="font-mono text-xs">EnemyHP.TakeDamage</code> 단일 집계로 일원화하고, 인게임 성좌도 비활성 그래프 사전 예열(<code className="font-mono text-xs">PrewarmStarChartInGameCoroutine</code>)로 첫 오픈 지연과 레이어 겹침을 해소했습니다. <strong>NumberFormatter</strong>에서 보유 골드(0~9,999G 정수·이상 내림)와 업그레이드 비용(10,000G+ 올림) 표기 기준을 분리해 비교 오차를 없애고, 12종 배경음의 실제 음량을 측정해 기준 볼륨 테이블(<strong>BgmNormalizedVolumes</strong>)로 장면 간 소리 편차를 통일했습니다.
                 </p>
               </div>
             </div>
@@ -950,21 +999,21 @@ export default function GearAndTowerClient({
             </div>
             <div className="grid md:grid-cols-3 gap-4 pt-1">
               <div className="p-4 sm:p-5 rounded-xl bg-white border border-gray-200 space-y-1.5">
-                <span className="text-sm sm:text-base font-bold text-gray-900 block">보스 연속 기절 및 난이도 조율</span>
+                <span className="text-sm sm:text-base font-bold text-gray-900 block">수식 · 실플레이 기반 밸런스 교정</span>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  4.5초 고정 주기 3기 기절 개편 및 전설 제한, 초반 자원, 보스 체력 다각도 보정
+                  보스 연속 기절, 중장갑 유효 체력 폭증, 홀/짝 저항 폐지 및 스킬 고관통화 등 다각도 튜닝
                 </p>
               </div>
               <div className="p-4 sm:p-5 rounded-xl bg-white border border-gray-200 space-y-1.5">
-                <span className="text-sm sm:text-base font-bold text-gray-900 block">에디터와 모듈 안정성 규칙</span>
+                <span className="text-sm sm:text-base font-bold text-gray-900 block">전투 버그 · UX · 데이터화 개선</span>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  씬과 프리팹 직접 편집 손상을 막고 신규 기능을 독립 모듈로 분리
+                  공격 코루틴 중첩과 2차 타겟 소실 해결, 골드 표기·랜덤 타워 보상 개선 및 번역 데이터화
                 </p>
               </div>
               <div className="p-4 sm:p-5 rounded-xl bg-white border border-gray-200 space-y-1.5">
                 <span className="text-sm sm:text-base font-bold text-gray-900 block">스팀 출시 막바지 점검</span>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  에디터 클린 컴파일 완료 후 실 SDK 연동 및 정식 빌드 완주 QA 대기
+                  에디터 클린 컴파일·전수 검증 완료 후 실 SDK 연동 및 정식 빌드 완주 QA 대기
                 </p>
               </div>
             </div>
@@ -985,12 +1034,12 @@ export default function GearAndTowerClient({
             ))}
           </div>
 
-          {/* 01. 테스트 기반 밸런스 조정 */}
+          {/* 01. 테스트 기반 밸런스 · 문제 해결 */}
           <section id="log-balance" className="scroll-mt-14 space-y-6">
             <header className="space-y-1">
               <span className="text-xs font-bold text-blue-600">01 / 밸런스 문제 해결</span>
               <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
-                테스트 기반 밸런스 조정
+                테스트 기반 밸런스 · 문제 해결
               </h2>
             </header>
 
@@ -1039,6 +1088,86 @@ export default function GearAndTowerClient({
                   <p className="text-gray-700 leading-relaxed">
                     <span className="font-bold text-blue-700 mr-2">[해결]</span>
                     초반 비-원샷 체력 곡선과 도전 모드 20웨이브 단위 계단식 상승 곡선을 적용하고, 훈련소 계산식에 타워별 다중 타격과 타격 빈도 공식을 반영했습니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full p-6 rounded-2xl border border-gray-200 bg-white space-y-3 shadow-sm">
+                <h3 className="text-base font-bold text-gray-900">
+                  중장갑 유효 체력 폭증과 웨이브 리젠 압박 정상화
+                </h3>
+                <div className="space-y-2 text-sm">
+                  <p className="text-gray-600 leading-relaxed">
+                    <span className="font-bold text-rose-600 mr-2">[문제]</span>
+                    비보스 몬스터 방어력(PDef/MDef) 계산에 <code className="font-mono text-xs">sp_ratio</code>가 이중 곱셈되고 체력 속도 보정이 과도해 용암 하드 등 중장갑 몬스터의 유효 체력이 제곱 수준으로 폭증했으며, 일반 웨이브 스폰 간격까지 촘촘해 후반 난이도가 클리어 불가능 수준으로 치솟았습니다.
+                  </p>
+                  <p className="text-gray-700 leading-relaxed">
+                    <span className="font-bold text-blue-700 mr-2">[해결]</span>
+                    <code className="font-mono text-xs">sync_master_data.py</code>에서 방어력 이중 속도 보정을 제거하고 체력 속도 보정을 완화(<code className="font-mono text-xs">(1.5 / speed)^0.40</code>, 상한 1.05x)했으며, 4대 중장갑 체력 비중·스테이지 배율(용암 하드 10.0x→7.5x)·일반 스폰 간격(노말 0.60s / 하드 0.48s)을 함께 재조정했습니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full p-6 rounded-2xl border border-gray-200 bg-white space-y-3 shadow-sm">
+                <h3 className="text-base font-bold text-gray-900">
+                  홀/짝 고정 저항 폐지 · 스킬 고관통화 · 사제 스플래시 개편
+                </h3>
+                <div className="space-y-2 text-sm">
+                  <p className="text-gray-600 leading-relaxed">
+                    <span className="font-bold text-rose-600 mr-2">[문제]</span>
+                    홀수·짝수 웨이브별 기계적 방어 배율은 공략 직관성이 떨어졌고, 공격 스킬(화살비·벼락폭풍)과 창술사/감속 유틸 스킬은 후반 고방어 적에게 체감 위력이 부족했습니다. 또한 사제 타워는 느린 공속과 좁은 범위 탓에 100기 웨이브에서 방깎 시너지를 제대로 전파하지 못했습니다.
+                  </p>
+                  <p className="text-gray-700 leading-relaxed">
+                    <span className="font-bold text-blue-700 mr-2">[해결]</span>
+                    홀/짝 저항을 폐지하고 몬스터 20종 고유 물·마방 개성과 다음 웨이브 스카우트 예고로 전환했습니다. 화살비·벼락폭풍에는 스킬 고유 방어 무시 60% + 고정 관통 150 + 등급별 최대 체력 비례 저점을, 봉인의 창·감속 타워에는 보스 포함 방깎 -30%·취약 +15%를 부여했으며, 사제 타워는 공속 상향(45→55)과 2.8타일 반경 최대 5기 70% 스플래시(3.5s 방깎 전파)로 개편했습니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full p-6 rounded-2xl border border-gray-200 bg-white space-y-3 shadow-sm">
+                <h3 className="text-base font-bold text-gray-900">
+                  타워 공격 코루틴 중첩 수정과 2차 타겟 소실 문제 해결
+                </h3>
+                <div className="space-y-2 text-sm">
+                  <p className="text-gray-600 leading-relaxed">
+                    <span className="font-bold text-rose-600 mr-2">[문제]</span>
+                    상태 전환이 겹치며 타워 공격 코루틴이 중복 실행되던 비정상 연타 버그를 막은 뒤, 이번에는 광역 타워가 적을 처치하는 타이밍에 단일 타워가 선딜 중 대상을 잃고 실제 타격 없이 공격 모션만 반복하는 2차 타겟 소실 문제가 나타났습니다.
+                  </p>
+                  <p className="text-gray-700 leading-relaxed">
+                    <span className="font-bold text-blue-700 mr-2">[해결]</span>
+                    1차로 상태 전환 횟수(<code className="font-mono text-xs">_stateGeneration</code>)를 확인해 이전 코루틴이 중복 실행되지 않도록 차단하고, 이어서 <code className="font-mono text-xs">ExecuteAttackTiming()</code> 선딜 직후 단일 타워의 대상이 사망·이탈했을 경우 즉시 최선두 적을 재탐색·회전해 타격하거나 유효 대상이 없으면 후딜 없이 탐색 상태로 조기 복귀하도록 수정했습니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full p-6 rounded-2xl border border-gray-200 bg-white space-y-3 shadow-sm">
+                <h3 className="text-base font-bold text-gray-900">
+                  골드 표기 개선, 장신구 리워크 및 랜덤 타워 보상 배치 개선
+                </h3>
+                <div className="space-y-2 text-sm">
+                  <p className="text-gray-600 leading-relaxed">
+                    <span className="font-bold text-rose-600 mr-2">[문제]</span>
+                    보유 골드가 <code className="font-mono text-xs">1K</code> 단위로 버림 축약되어 업그레이드 비용과 비교하기 어려웠고, 피의 계약서·토끼의 징표·과부하 코어 등 일부 장신구는 선택 가치가 낮았습니다. 또한 웨이브 랜덤 타워 보상(106)이 외곽이나 경로와 먼 임의 타일에 생성돼 기대값이 지나치게 낮았습니다.
+                  </p>
+                  <p className="text-gray-700 leading-relaxed">
+                    <span className="font-bold text-blue-700 mr-2">[해결]</span>
+                    9,999G까지 정수로 표기하고 10,000G 이상은 보유 골드 내림·업그레이드 비용 올림으로 분리했으며 전 구간 선형 골드·비용 곡선을 적용했습니다. 피의 계약서는 체력 15% 대가 사용형 버프·자원 장신구로, 토끼의 징표는 전용 보상 풀 2장 선택형으로, 과부하 코어는 SP 순환·스킬 특화 장신구로 리워크했고, 랜덤 타워 보상은 외곽 장식 타일을 제외한 뒤 경로 1~2타일 인접 빈 타일에 우선 배치하도록 개선했습니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full p-6 rounded-2xl border border-gray-200 bg-white space-y-3 shadow-sm">
+                <h3 className="text-base font-bold text-gray-900">
+                  UI · 도감 텍스트의 하드코딩 제거 및 번역 데이터화
+                </h3>
+                <div className="space-y-2 text-sm">
+                  <p className="text-gray-600 leading-relaxed">
+                    <span className="font-bold text-rose-600 mr-2">[문제]</span>
+                    기능을 빠르게 확장하는 과정에서 몬스터 도감(<code className="font-mono text-xs">MonsterCodexCatalog</code>), 웨이브 보상, 튜토리얼, 무기고·훈련소 등 다수 스크립트 내부에 한국어·영어 문구가 하드코딩되어 있어 언어 전환 시 누락이 발생하고 문구 수정 때마다 코드를 열어야 하는 유지보수 문제가 있었습니다.
+                  </p>
+                  <p className="text-gray-700 leading-relaxed">
+                    <span className="font-bold text-blue-700 mr-2">[해결]</span>
+                    50여 스크립트와 도감 데이터에 흩어져 있던 런타임 UI 문구를 코드에서 분리해 <code className="font-mono text-xs">MasterGameData.xlsx</code>(1,246키) 기반 테이블로 전면 데이터화했습니다. 스크립트는 키 조회(<code className="font-mono text-xs">LocalizationManager</code>)로 문구를 바인딩하는 구조로 통일해 한/영 실시간 전환과 유지보수 효율을 함께 확보했습니다.
                   </p>
                 </div>
               </div>
@@ -1095,7 +1224,8 @@ export default function GearAndTowerClient({
                   <li>전투 및 특성 3웨이브 튜토리얼과 대기실 8단계 안내 투어 연결 완료</li>
                   <li>대장간 장비 강화, 확장성 기반 선택형 타워 덱, 12종 2축 세트 장비 및 하드 조합법 해금 완료</li>
                   <li>보스 대형 체력 바와 실드 바, 전술 버프 화면, 세트 도감 및 몬스터 도감 완료</li>
-                  <li>훈련소 DPS 측정기, 1,246키 엑셀 기반 한영 실시간 전환, 전수조사 정합성 및 콘솔 0에러·클린 빌드 달성</li>
+                  <li>장신구 특수 효과 각인, 세이브 암호화·자동 백업, 12종 배경음 볼륨 균일화 완료</li>
+                  <li>훈련소 DPS 측정기, 1,246키 엑셀 기반 한영 실시간 전환, 번역 데이터화 및 콘솔 0에러·클린 빌드 달성</li>
                 </ul>
               </div>
 
@@ -1120,6 +1250,36 @@ export default function GearAndTowerClient({
             </div>
           </section>
         </article>
+      )}
+      {zoomImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 sm:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoomImage.alt}
+          onClick={() => setZoomImage(null)}
+        >
+          <div
+            className="relative max-w-6xl w-full flex flex-col items-center gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <ImgPrefixed
+              src={zoomImage.src}
+              alt={zoomImage.alt}
+              className="max-w-full max-h-[82vh] w-auto h-auto object-contain rounded-lg shadow-2xl border border-white/10"
+            />
+            <div className="flex items-center justify-between gap-4 w-full max-w-4xl px-2 text-white">
+              <p className="text-xs sm:text-sm text-gray-200">{zoomImage.alt}</p>
+              <button
+                type="button"
+                onClick={() => setZoomImage(null)}
+                className="shrink-0 rounded-full bg-white/90 hover:bg-white text-gray-900 px-3.5 py-1 text-xs font-semibold transition cursor-pointer"
+              >
+                닫기 (ESC)
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </main>
   );

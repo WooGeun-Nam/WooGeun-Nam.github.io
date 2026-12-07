@@ -1,11 +1,11 @@
 1:HL["/_next/static/media/e4af272ccee01ff0-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-2:HL["/_next/static/css/0ceb7da930faa168.css","style"]
-0:["gPeHkRfihm-7ppu8deUJV",[[["",{"children":["projects",{"children":["everytimeclone",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],"$L3",[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/0ceb7da930faa168.css","precedence":"next"}]],"$L4"]]]]
-5:I{"id":4244,"chunks":["185:static/chunks/app/layout-d0c1a1987710b82e.js"],"name":"","async":false}
-6:I{"id":66,"chunks":["185:static/chunks/app/layout-d0c1a1987710b82e.js"],"name":"","async":false}
-7:I{"id":7885,"chunks":["185:static/chunks/app/layout-d0c1a1987710b82e.js"],"name":"","async":false}
-8:I{"id":1443,"chunks":["272:static/chunks/webpack-66b79a2f4f6c2cb9.js","971:static/chunks/fd9d1056-9768c7de9819e41b.js","864:static/chunks/864-54c83f4f8e77458b.js"],"name":"","async":false}
-9:I{"id":8639,"chunks":["272:static/chunks/webpack-66b79a2f4f6c2cb9.js","971:static/chunks/fd9d1056-9768c7de9819e41b.js","864:static/chunks/864-54c83f4f8e77458b.js"],"name":"","async":false}
+2:HL["/_next/static/css/354f5a7350ffca08.css","style"]
+0:["m3DclyA1vh-xorjY5iRwH",[[["",{"children":["projects",{"children":["everytimeclone",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],"$L3",[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/354f5a7350ffca08.css","precedence":"next"}]],"$L4"]]]]
+5:I{"id":4244,"chunks":["185:static/chunks/app/layout-55eacaa85198ddd5.js"],"name":"","async":false}
+6:I{"id":66,"chunks":["185:static/chunks/app/layout-55eacaa85198ddd5.js"],"name":"","async":false}
+7:I{"id":7885,"chunks":["185:static/chunks/app/layout-55eacaa85198ddd5.js"],"name":"","async":false}
+8:I{"id":1443,"chunks":["272:static/chunks/webpack-bf3a13fb901e8050.js","971:static/chunks/fd9d1056-9768c7de9819e41b.js","864:static/chunks/864-54c83f4f8e77458b.js"],"name":"","async":false}
+9:I{"id":8639,"chunks":["272:static/chunks/webpack-bf3a13fb901e8050.js","971:static/chunks/fd9d1056-9768c7de9819e41b.js","864:static/chunks/864-54c83f4f8e77458b.js"],"name":"","async":false}
 a:I{"id":3891,"chunks":["616:static/chunks/616-04440c5ecada6737.js","570:static/chunks/app/projects/layout-af0d6d66ecb959fc.js"],"name":"","async":false}
 c:I{"id":2148,"chunks":["292:static/chunks/app/projects/everytimeclone/page-84d1e55c7b423e60.js"],"name":"","async":false}
 4:[["$","meta","0",{"charSet":"utf-8"}],["$","title","1",{"children":"WooGeun Nam"}],["$","meta","2",{"name":"description","content":"웹 포트폴리오"}],["$","meta","3",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","link","4",{"rel":"icon","href":"/Icon.png"}],["$","meta","5",{"name":"next-size-adjust"}]]

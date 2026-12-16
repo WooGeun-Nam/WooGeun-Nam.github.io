@@ -296,7 +296,7 @@ export default function PortfolioHome() {
                     Python, PyTorch, 산학 연계 팀 프로젝트 (3인)
                   </p>
                   <p className="text-sm text-gray-700 text-left">
-                    2022.05 학회 우수 논문상 연계 기업 산학 연구 및 객체 인식
+                    기업 연계 산학 연구 및 객체 인식
                     모델 구현
                   </p>
                 </Link>

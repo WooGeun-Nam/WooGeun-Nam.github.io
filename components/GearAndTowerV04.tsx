@@ -6,11 +6,11 @@ import ZoomableImage, { ZoomTarget } from "./ZoomableImage";
 /**
  * Gear & Tower v0.4.0 업데이트 탭.
  *
- * 화면 그림은 아직 없습니다. 아래 FeatureCard에 image를 넣으면 다른 탭처럼 왼쪽에 그림이 붙습니다.
- * 예) image={{ src: "/images/gearandtower/v04/expedition-map.png", alt: "원정 갈림길 지도" }}
+ * 그림은 public/images/gearandtower/v04/ 에 있습니다. 개발하면서 남긴 캡처와 기획 시안이라
+ * 최종 화면과 다른 것은 caption에 "시안"이라고 적었습니다. FeatureCard의 image, image2에 넣으면 왼쪽에 붙습니다.
  */
 
-type CardImage = { src: string; alt: string };
+type CardImage = { src: string; alt: string; caption?: string };
 
 function SectionHeader({ no, tag, title, lead }: { no: string; tag: string; title: string; lead?: string }) {
   return (
@@ -28,12 +28,14 @@ function FeatureCard({
   badge,
   title,
   image,
+  image2,
   onZoom,
   children,
 }: {
   badge: string;
   title: string;
   image?: CardImage;
+  image2?: CardImage;
   onZoom: (img: ZoomTarget) => void;
   children: React.ReactNode;
 }) {
@@ -54,7 +56,12 @@ function FeatureCard({
   }
   return (
     <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 grid lg:grid-cols-[1.55fr_1fr] gap-6 items-center shadow-sm">
-      <ZoomableImage src={image.src} alt={image.alt} onZoom={onZoom} />
+      <div className="space-y-3">
+        <ZoomableImage src={image.src} alt={image.alt} caption={image.caption} onZoom={onZoom} />
+        {image2 && (
+          <ZoomableImage src={image2.src} alt={image2.alt} caption={image2.caption} onZoom={onZoom} />
+        )}
+      </div>
       {body}
     </div>
   );
@@ -268,6 +275,15 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
             </tbody>
           </table>
         </div>
+
+        <div className="max-w-3xl mx-auto">
+          <ZoomableImage
+            src="/images/gearandtower/v04/mode-unlock.png"
+            alt="출격 화면의 모드 목록과 개방 조건"
+            caption="개발 중 화면: 원정의 장을 클리어할 때마다 다음 모드가 열립니다"
+            onZoom={onZoom}
+          />
+        </div>
       </section>
 
       <hr className="border-gray-200/80" />
@@ -282,7 +298,10 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
         />
 
         <div className="space-y-5">
-          <FeatureCard badge="진행 구조" title="12종 칸으로 이루어진 갈림길 지도" onZoom={onZoom}>
+          <FeatureCard badge="진행 구조" title="12종 칸으로 이루어진 갈림길 지도"
+            image={{ src: "/images/gearandtower/v04/expedition-map.png", alt: "원정 1장 갈림길 지도", caption: "개발 중 화면: 칸마다 전투의 종류, 전장 규칙, 보상이 표시됩니다" }}
+            onZoom={onZoom}
+          >
             <p>
               한 장은 여러 갈래의 길로 이루어진 지도이고, 칸마다 하는 일이 다릅니다. 전투 칸은 방어전, 정예전, 유인전, 소탕전, 길들이기, 봉쇄전, 보스 토벌 일곱 가지이고, 정비 칸은 상점, 야영지, 과열 모루, 별자리, 사건 다섯 가지입니다.
             </p>
@@ -291,7 +310,11 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
             </p>
           </FeatureCard>
 
-          <FeatureCard badge="전투 변형" title="같은 타워로 하는 서로 다른 전투" onZoom={onZoom}>
+          <FeatureCard badge="전투 변형" title="같은 타워로 하는 서로 다른 전투"
+            image={{ src: "/images/gearandtower/v04/expedition-lure.png", alt: "유인전에서 길을 내는 화면", caption: "개발 중 화면: 유인전에서 차원문부터 성소까지 길을 직접 냅니다" }}
+            image2={{ src: "/images/gearandtower/v04/expedition-lure-themes.png", alt: "유인전 네 지역 시안", caption: "시안: 네 지역의 유인전 전장과 지형물" }}
+            onZoom={onZoom}
+          >
             <p>
               <strong>유인전</strong>은 차원문에서 성소까지 적이 지나갈 길을 플레이어가 직접 냅니다. <strong>소탕전</strong>은 길을 도는 적 100마리를 60초 안에 최대한 처치하고, <strong>봉쇄전</strong>은 움직이지 않는 문지기를 처치할 때까지 점점 빨라지는 증원을 버팁니다. <strong>길들이기</strong>는 몬스터 한 마리를 체력 25% 이하로 굴복시켜 펫으로 삼습니다.
             </p>
@@ -300,7 +323,11 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
             </p>
           </FeatureCard>
 
-          <FeatureCard badge="성장" title="전직, 별자리 퍼즐, 펫" onZoom={onZoom}>
+          <FeatureCard badge="성장" title="전직, 별자리 퍼즐, 펫"
+            image={{ src: "/images/gearandtower/v04/expedition-stars.jpg", alt: "별자리 퍼즐 화면", caption: "개발 중 화면: 별을 끌어 점선과 겹치게 놓으면 성좌가 완성됩니다" }}
+            image2={{ src: "/images/gearandtower/v04/pet-idle.gif", alt: "펫 대기 동작 전후 비교", caption: "시안: 펫의 대기 동작을 제자리 걷기에서 숨쉬기로 바꾼 전후 비교" }}
+            onZoom={onZoom}
+          >
             <p>
               타워는 무기 성장과 함께 파쇄자, 저격수, 화염술사 같은 12종 전직 가운데 하나를 골라 역할이 갈립니다. 별자리 칸에서는 별을 끌어 자리를 바꿔 성좌를 완성한 뒤 정수로 별을 켜고, 그 효과가 원정이 끝날 때까지 유지됩니다.
             </p>
@@ -323,7 +350,10 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
         />
 
         <div className="space-y-5">
-          <FeatureCard badge="전장 규칙" title="순환 맵과 과밀" onZoom={onZoom}>
+          <FeatureCard badge="전장 규칙" title="순환 맵과 과밀"
+            image={{ src: "/images/gearandtower/v04/rift-maps.png", alt: "균열의 네 티어 순환 맵", caption: "시안: 초원, 설원, 사막, 마그마 네 티어의 순환 맵" }}
+            onZoom={onZoom}
+          >
             <p>
               적은 성소로 들어오지 않고 섬을 둘러싼 길을 계속 돕니다. 처치하지 못한 적이 쌓여 과밀이 90을 넘으면 성벽이 주기적으로 피해를 입습니다. 일반 적은 1, 네임드는 5, 보스는 15의 과밀을 차지하므로, 지금 화력으로 무엇을 먼저 잡을지가 판단의 중심이 됩니다.
             </p>
@@ -332,7 +362,10 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
             </p>
           </FeatureCard>
 
-          <FeatureCard badge="장비 경제" title="과열 모루와 연소 화로" onZoom={onZoom}>
+          <FeatureCard badge="장비 경제" title="과열 모루와 연소 화로"
+            image={{ src: "/images/gearandtower/v04/rift-anvil.png", alt: "과열 모루 화면 시안", caption: "기획 시안: 두드리기의 성공 확률과 실패 결과, 화로 게이지를 한 줄에 표시 (수치와 이름은 최종본과 다릅니다)" }}
+            onZoom={onZoom}
+          >
             <p>
               골드를 내면 보조 장비 후보 3개가 나오고, 고르기 전에 모루를 두드려 5단계까지 등급을 올릴 수 있습니다. 성공하면 남은 후보가 모두 한 등급 오르고 실패하면 후보 하나가 깨집니다. 욕심을 낼수록 잃을 것이 생기는 구조입니다.
             </p>
@@ -341,7 +374,10 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
             </p>
           </FeatureCard>
 
-          <FeatureCard badge="빌드" title="무기 효과 6종과 타워별 세트 8종" onZoom={onZoom}>
+          <FeatureCard badge="빌드" title="무기 효과 6종과 타워별 세트 8종"
+            image={{ src: "/images/gearandtower/v04/rift-gear-visual.png", alt: "장비와 세트 단계의 전장 표현 시안", caption: "기획 시안: 장착한 무기와 세트 단계가 전장에서 보이도록 한 연출" }}
+            onZoom={onZoom}
+          >
             <p>
               타워마다 무기 1개와 보조 장비 3개를 장착합니다. 무기는 검, 둔기, 지팡이, 창, 활, 책 여섯 계열이고, 계열마다 집중, 거대화, 폭발, 가속, 다중, 연쇄 가운데 하나의 특수 공격을 타워의 공격에 더합니다. 무기 효과는 등급, 제련, 연마에 따라 8단계까지 성장합니다.
             </p>
@@ -353,7 +389,10 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
             </p>
           </FeatureCard>
 
-          <FeatureCard badge="무기 수급" title="현상금, 무기 제작, 각성" onZoom={onZoom}>
+          <FeatureCard badge="무기 수급" title="현상금, 무기 제작, 각성"
+            image={{ src: "/images/gearandtower/v04/rift-supply.png", alt: "현상금과 무기 제작 화면 시안", caption: "기획 시안: 현상금 표적 선택과 무기 제작 (수치와 이름은 최종본과 다릅니다)" }}
+            onZoom={onZoom}
+          >
             <p>
               무기는 모루에서 나오지 않습니다. 보스를 처치하면 현상금 기회를 얻고, 원하는 등급의 표적을 불러 30초 안에 처치하면 무기 후보를 받습니다. 실패하면 성벽 체력을 잃습니다. 운이 따르지 않을 때는 적을 처치해 모은 무기 조각으로 원하는 무기를 만들 수 있습니다.
             </p>
@@ -385,7 +424,11 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
             </p>
           </FeatureCard>
 
-          <FeatureCard badge="커스텀 맵" title="직접 그리고 코드로 공유하는 맵 편집기" onZoom={onZoom}>
+          <FeatureCard badge="커스텀 맵" title="직접 그리고 코드로 공유하는 맵 편집기"
+            image={{ src: "/images/gearandtower/v04/trial-editor.png", alt: "커스텀 맵 편집기", caption: "개발 중 화면: 길을 찍으면 이동 거리와 꺾임 수, 출격 가능 여부가 바로 표시됩니다" }}
+            image2={{ src: "/images/gearandtower/v04/trial-custom.png", alt: "커스텀 맵 목록", caption: "개발 중 화면: 만든 맵과 코드로 받은 맵의 목록" }}
+            onZoom={onZoom}
+          >
             <p>
               포털에서 성까지 길을 찍어 맵을 만들고, 테마와 난이도, 등장할 몬스터를 고릅니다. 되돌리기와 다시 하기, 길을 따라가는 미리 보기, 시험 출격을 지원합니다.
             </p>
@@ -457,6 +500,20 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
           <FeatureCard badge="안내" title="모드별 안내서와 영역별 도움말" onZoom={onZoom}>
             <p>
               모드가 늘어난 만큼 설명도 늘었습니다. 대기실에 모드별 안내서를 두고, 전투 화면의 도움말 버튼은 화면의 각 영역이 무엇인지 짚어 주는 방식으로 바꿨습니다. 게임 안의 모든 문구는 설명서 문체로 통일하고 같은 대상을 같은 낱말로 부르도록 용어 표를 만들어 지켰습니다.
+            </p>
+          </FeatureCard>
+
+          <FeatureCard
+            badge="연출"
+            title="시안을 나란히 놓고 고른 치명타 연출"
+            image={{ src: "/images/gearandtower/v04/crit-fx.gif", alt: "치명타 연출 시안 네 가지 비교", caption: "시안: 치명타 연출 네 가지를 같은 장면에서 비교" }}
+            onZoom={onZoom}
+          >
+            <p>
+              화면을 가리던 피해 숫자를 치명타에만 남기면서, 치명타가 났다는 것을 숫자 말고도 알릴 방법이 필요했습니다. 금색 꼬리, 발사 순간의 반짝임, 적에게 남는 금색 잔상, 낱말 표시 네 가지를 같은 장면에 나란히 놓고 비교한 뒤 금색 잔상으로 정했습니다.
+            </p>
+            <p>
+              글로 설명하기 어려운 연출과 화면 배치는 이렇게 시안 그림을 먼저 만들어 보고 정했습니다. 장비 아이콘, 펫의 동작, 모루 화면도 같은 방식으로 여러 안을 비교했습니다.
             </p>
           </FeatureCard>
 

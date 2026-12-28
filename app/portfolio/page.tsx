@@ -33,6 +33,18 @@ export default function PortfolioHome() {
               alt: "Gear & Tower - 메인 타이틀",
             },
             {
+              src: "/images/gearandtower/v04/expedition-map.png",
+              alt: "Gear & Tower v0.4.0 - 원정 갈림길 지도 (개발 중)",
+            },
+            {
+              src: "/images/gearandtower/v04/expedition-stars.jpg",
+              alt: "Gear & Tower v0.4.0 - 별자리 퍼즐 (개발 중)",
+            },
+            {
+              src: "/images/gearandtower/v04/trial-editor.png",
+              alt: "Gear & Tower v0.4.0 - 커스텀 맵 편집기 (개발 중)",
+            },
+            {
               src: "/images/gearandtower/lobby-left.png",
               alt: "Gear & Tower - 대기실 허브",
             },

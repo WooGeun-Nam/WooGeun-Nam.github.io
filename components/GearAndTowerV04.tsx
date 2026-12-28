@@ -88,7 +88,7 @@ const toc = [
   { id: "v04-rift", tag: "심연의 균열" },
   { id: "v04-trial", tag: "심연의 시련" },
   { id: "v04-outgame", tag: "걷어낸 것과 이유" },
-  { id: "v04-ui", tag: "화면 재구성" },
+  { id: "v04-ui", tag: "UI와 UX 개편" },
   { id: "v04-code", tag: "코드와 데이터" },
   { id: "v04-ops", tag: "검증과 운영" },
   { id: "v04-process", tag: "진행 방식과 현황" },
@@ -163,7 +163,7 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
             개발 중 (2026.12)
           </span>
         </div>
-        <div className="grid sm:grid-cols-2 gap-4 pt-1">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
           <div className="p-4 sm:p-5 rounded-xl bg-white border border-blue-200/80 space-y-1.5">
             <span className="text-sm sm:text-base font-bold text-blue-900 block">모드 1개에서 4개로</span>
             <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
@@ -186,6 +186,18 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
             <span className="text-sm sm:text-base font-bold text-blue-900 block">검증과 운영 준비</span>
             <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
               에디터 테스트 399개, 패치해도 등록을 바꾸지 않는 분석 수집, 게임 안 버그 신고
+            </p>
+          </div>
+          <div className="p-4 sm:p-5 rounded-xl bg-white border border-blue-200/80 space-y-1.5">
+            <span className="text-sm sm:text-base font-bold text-blue-900 block">UI와 UX 전면 개편</span>
+            <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+              공용 부품과 화면 규칙을 먼저 정하고 대기실, 전투, 결과 화면까지 전체를 다시 구성
+            </p>
+          </div>
+          <div className="p-4 sm:p-5 rounded-xl bg-white border border-blue-200/80 space-y-1.5">
+            <span className="text-sm sm:text-base font-bold text-blue-900 block">시안을 먼저 보고 결정</span>
+            <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+              연출과 화면 배치는 여러 안을 그림으로 나란히 놓고 비교한 뒤 구현
             </p>
           </div>
         </div>
@@ -482,24 +494,64 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
       <section id="v04-ui" className="scroll-mt-14 space-y-6">
         <SectionHeader
           no="07"
-          tag="화면 재구성"
-          title="그림은 그대로, 배치와 정보의 순서를 다시"
-          lead="새 그림을 그리는 대신 기존 자원을 유지하고 화면의 구획과 정보의 우선순위를 다시 잡았습니다."
+          tag="UI와 UX 개편"
+          title="화면마다 따로 만들던 것을, 같은 규칙과 같은 부품으로"
+          lead="0.3.1까지는 화면을 하나씩 만들어 붙였습니다. 모드가 넷으로 늘면 그 방식으로는 화면마다 틀과 글자, 조작이 달라지므로, 0.4에서는 공용 부품과 화면 규칙을 먼저 정하고 대기실부터 전투, 결과 화면까지 전체를 다시 만들었습니다."
         />
 
         <div className="space-y-5">
-          <FeatureCard badge="대기실" title="다섯 탭 대기실과 3열 출격 화면" onZoom={onZoom}>
+          <FeatureCard
+            badge="대기실"
+            title="성문 창에서 다섯 탭과 3열 출격 화면으로"
+            image={{ src: "/images/gearandtower/gate-difficulty-normal.png", alt: "v0.3.1 성문 창", caption: "v0.3.1: 대기실 그림 위에 뜨는 성문 창에서 난이도와 지역을 선택" }}
+            image2={{ src: "/images/gearandtower/v04/trial-custom.png", alt: "v0.4.0 출격 화면", caption: "v0.4.0 개발 중 화면: 모드, 스테이지, 상세 정보를 세 열로 나눈 출격 화면" }}
+            onZoom={onZoom}
+          >
             <p>
-              대기실을 출격, 무기고, 훈련소, 상점, 도감 다섯 탭으로 정리하고 키보드로 오갈 수 있게 했습니다. 출격 화면은 모드, 스테이지, 상세 정보 세 열로 나누어 네 모드를 같은 틀에서 고릅니다.
+              0.3.1의 대기실은 그림 속 시설을 눌러 창을 여는 방식이었고, 스테이지는 성문 창 하나에서 골랐습니다. 모드가 넷이 되면 그 창에 다 담을 수 없어, 대기실을 출격, 무기고, 훈련소, 상점, 도감 다섯 탭으로 정리하고 키보드로 오갈 수 있게 했습니다. 출격 화면은 모드, 스테이지, 상세 정보 세 열로 나누어 네 모드를 같은 틀에서 고릅니다.
             </p>
             <p>
               잠긴 스테이지의 보스와 아직 얻지 못한 도감 항목은 검은 윤곽으로만 보여 주고 이름을 가려, 열어 보고 싶은 대상으로 남겼습니다.
             </p>
           </FeatureCard>
 
-          <FeatureCard badge="안내" title="모드별 안내서와 영역별 도움말" onZoom={onZoom}>
+          <FeatureCard badge="규칙" title="공용 부품과 화면 규칙" onZoom={onZoom}>
             <p>
-              모드가 늘어난 만큼 설명도 늘었습니다. 대기실에 모드별 안내서를 두고, 전투 화면의 도움말 버튼은 화면의 각 영역이 무엇인지 짚어 주는 방식으로 바꿨습니다. 게임 안의 모든 문구는 설명서 문체로 통일하고 같은 대상을 같은 낱말로 부르도록 용어 표를 만들어 지켰습니다.
+              팝업 틀(크기 세 가지), 확인 창, 키 안내 표시, 단축키, 버튼 반응을 공용 부품으로 만들어 모든 화면이 같은 것을 씁니다. Esc는 열린 창의 순서를 한 곳에서 관리해 어느 화면에서나 가장 위의 창부터 닫히고, 확인 창의 버튼은 확인이 왼쪽, 취소가 오른쪽으로 통일했습니다.
+            </p>
+            <p>
+              글자 크기는 60, 42, 36, 30, 24, 18 여섯 단계만 쓰고, 어두운 틀 위에는 밝은 글자, 밝은 틀 위에는 어두운 글자를 쓰는 규칙을 도구로 검사해 프리팹과 씬에 적용했습니다. 틀은 창과 장식 패널을 3배로, 버튼과 탭처럼 누르는 요소는 원본 굵기로 그리고, 32px 아이콘은 정수 배율로만 키워 픽셀이 뭉개지지 않게 했습니다.
+            </p>
+          </FeatureCard>
+
+          <FeatureCard
+            badge="아이콘"
+            title="등급은 칸의 빛과 색으로, 아이콘은 그림만"
+            image={{ src: "/images/gearandtower/v04/icon-outline.png", alt: "전설 장비 아이콘의 외곽선 제거 전후", caption: "전설 장비 아이콘 전후 비교: 왼쪽이 노란 외곽선이 있던 그림, 오른쪽이 지운 그림" }}
+            onZoom={onZoom}
+          >
+            <p>
+              장비 아이콘을 모두 32x32, 포인트 필터로 통일했습니다. 전설 장비 24종의 아이콘에 그려져 있던 노란 외곽선은 지우고, 등급은 장비 칸 안쪽의 빛과 색으로 표시합니다. 아이콘이 등급 표시까지 맡지 않으니 어느 화면에 놓아도 같은 그림으로 읽힙니다.
+            </p>
+          </FeatureCard>
+
+          <FeatureCard badge="정보" title="고르기 전에 결과가 보이는 화면" onZoom={onZoom}>
+            <p>
+              무기고 목록은 지금 낀 장비와의 차이를 함께 보여 주고, 효과 요약은 2열 표로 정리했습니다. 상점 카드에는 등급별 확률과 가격, 모자란 재화를 표시합니다. 균열에서는 장비를 집으면 타워마다 전투력이 얼마나 달라지는지 표시되고, 타워를 눌러 바로 장착합니다. 출격 화면에는 균열 티어마다 적 체력, 배치 칸, 지형 효과, 보상 차이를 적었습니다.
+            </p>
+          </FeatureCard>
+
+          <FeatureCard
+            badge="안내"
+            title="모드별 안내서와 영역별 도움말"
+            image={{ src: "/images/gearandtower/v04/guide-weapon.png", alt: "균열 안내서의 무기 쪽", caption: "개발 중 화면: 균열 안내서의 무기 쪽" }}
+            onZoom={onZoom}
+          >
+            <p>
+              모드가 늘어난 만큼 설명도 늘었습니다. 대기실에 모드별 안내서를 두고, 전투 화면의 도움말 버튼은 화면의 각 영역이 무엇인지 짚어 주는 방식으로 바꿨습니다. 균열 안내서는 기본 규칙, 모루와 장비, 세트 효과, 제련과 연마, 무기, 조작 여섯 쪽이고, 적힌 수치는 밸런스 표에서 읽어 와 값을 바꾸면 안내서도 함께 바뀝니다.
+            </p>
+            <p>
+              게임 안의 모든 문구는 설명서 문체로 통일하고 같은 대상을 같은 낱말로 부르도록 용어 표를 만들어 지켰습니다.
             </p>
           </FeatureCard>
 
@@ -519,7 +571,16 @@ export default function GearAndTowerV04({ onZoom }: { onZoom: (img: ZoomTarget) 
 
           <FeatureCard badge="전투와 설정" title="전투 화면 구역 재배치, 결과 화면, 설정" onZoom={onZoom}>
             <p>
-              전투 화면은 정보를 구역별로 다시 배치하고 메뉴와 도움말, Esc 처리를 하나로 합쳤습니다. 결과 화면에는 도달 웨이브와 피해량 상위 타워, 다시 하기를 넣었습니다. 설정에는 볼륨 숫자 표시, 화면 방식 세 가지, 화면 변경 뒤 10초 안에 되돌리는 확인을 추가했습니다.
+              전투 화면은 정보를 구역별로 다시 배치하고 메뉴와 도움말, Esc 처리를 하나로 합쳤습니다. 균열 전투 화면은 늘 떠 있는 요소를 줄여, 유물은 아이콘과 툴팁으로 바꾸고 정보 탭은 접힌 채로 시작하게 했습니다. 결과 화면에는 도달 웨이브와 피해량 상위 타워, 다시 하기를 넣었습니다. 설정에는 볼륨 숫자 표시, 화면 방식 세 가지, 화면 변경 뒤 10초 안에 되돌리는 확인을 추가했습니다.
+            </p>
+            <p>
+              21:9와 16:10 화면에서 어긋나던 배경과 하단 HUD, 팝업의 기준점을 고쳤고, 편집 상태에서 세 해상도로 화면을 찍어 비교하는 도구를 만들어 확인했습니다.
+            </p>
+          </FeatureCard>
+
+          <FeatureCard badge="검수" title="플레이하며 적은 피드백을 차수별로 반영" onZoom={onZoom}>
+            <p>
+              화면을 만든 뒤에는 직접 플레이하며 어색한 곳을 적고 차수별로 묶어 고쳤습니다. 1차에 UI 13건, 2차에 4건을 반영했고, 그 뒤로도 모드별 피드백을 이어서 반영하고 있습니다.
             </p>
           </FeatureCard>
         </div>

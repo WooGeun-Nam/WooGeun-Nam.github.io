@@ -6,11 +6,12 @@ export function generateStaticParams() {
     { tab: "architecture" },
     { tab: "automation" },
     { tab: "governance" },
+    { tab: "v04" },
   ];
 }
 
 export default function GearAndTowerTabPage({ params }: { params: { tab: string } }) {
-  const validTabs: GearAndTowerTab[] = ["overview", "architecture", "automation", "governance"];
+  const validTabs: GearAndTowerTab[] = ["overview", "architecture", "automation", "governance", "v04"];
   const tab = validTabs.includes(params.tab as GearAndTowerTab)
     ? (params.tab as GearAndTowerTab)
     : "overview";

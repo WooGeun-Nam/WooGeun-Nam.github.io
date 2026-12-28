@@ -4,9 +4,11 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import ImgPrefixed from "./ImgPrefixed";
 import BeforeAfterSlider from "./BeforeAfterSlider";
+import ZoomableImage from "./ZoomableImage";
+import GearAndTowerV04 from "./GearAndTowerV04";
 
-export type GearAndTowerTab = "overview" | "architecture" | "automation" | "governance";
-type ActiveGearTab = "overview" | "automation" | "governance";
+export type GearAndTowerTab = "overview" | "architecture" | "automation" | "governance" | "v04";
+type ActiveGearTab = "overview" | "automation" | "governance" | "v04";
 
 interface GearAndTowerClientProps {
   initialTab?: GearAndTowerTab;
@@ -17,40 +19,6 @@ function normalizeTab(tab?: GearAndTowerTab): ActiveGearTab {
     return "overview";
   }
   return tab;
-}
-
-function ZoomableImage({
-  src,
-  alt,
-  caption,
-  onZoom,
-}: {
-  src: string;
-  alt: string;
-  caption?: string;
-  onZoom: (img: { src: string; alt: string }) => void;
-}) {
-  return (
-    <div className="space-y-1.5">
-      <button
-        type="button"
-        onClick={() => onZoom({ src, alt })}
-        className="group relative block w-full aspect-video rounded-xl overflow-hidden bg-slate-950 border border-gray-200 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-      >
-        <ImgPrefixed
-          src={src}
-          alt={alt}
-          className="w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.01]"
-        />
-        <span className="pointer-events-none absolute right-2.5 bottom-2.5 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
-          클릭하여 크게 보기
-        </span>
-      </button>
-      {caption && (
-        <p className="text-xs font-medium text-gray-500 text-center">{caption}</p>
-      )}
-    </div>
-  );
 }
 
 export default function GearAndTowerClient({
@@ -85,6 +53,7 @@ export default function GearAndTowerClient({
     { id: "overview", label: "기획서 (시스템 개편)" },
     { id: "automation", label: "기술서 (코드 및 데이터)" },
     { id: "governance", label: "개발일지 (밸런싱 및 출시)" },
+    { id: "v04", label: "v0.4.0 업데이트 (개발 중)" },
   ];
 
   const planToc = [
@@ -225,9 +194,9 @@ export default function GearAndTowerClient({
         </div>
       </section>
 
-      {/* 3등분 탭 바 */}
+      {/* 탭 바 */}
       <nav className="w-full border-b border-gray-200">
-        <div className="grid grid-cols-3 w-full text-center">
+        <div className="grid grid-cols-2 sm:grid-cols-4 w-full text-center">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -235,7 +204,7 @@ export default function GearAndTowerClient({
                 key={tab.id}
                 type="button"
                 onClick={() => handleTabChange(tab.id)}
-                className={`py-3.5 text-xs sm:text-base font-bold transition-all cursor-pointer ${
+                className={`py-3.5 px-1 text-xs sm:text-sm lg:text-base font-bold transition-all cursor-pointer ${
                   isActive
                     ? "text-blue-600 border-b-2 border-blue-500 bg-blue-50/40"
                     : "text-gray-500 hover:text-gray-900 hover:bg-gray-50/60"
@@ -247,6 +216,22 @@ export default function GearAndTowerClient({
           })}
         </div>
       </nav>
+
+      {/* v0.3.1 기록 안내: 앞의 세 탭은 리뉴얼 시점의 기록입니다 */}
+      {activeTab !== "v04" && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3 text-xs sm:text-sm text-amber-900">
+          <p>
+            이 탭은 <strong>v0.3.1 리뉴얼</strong> 시점의 기록입니다. v0.4.0에서 세트 효과, 장신구 각인, 성좌 제단은 유물과 시작 정수로 바뀌었고 모드가 네 가지로 늘었습니다.
+          </p>
+          <button
+            type="button"
+            onClick={() => handleTabChange("v04")}
+            className="shrink-0 rounded-full bg-amber-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-amber-700 transition"
+          >
+            v0.4.0 업데이트 보기
+          </button>
+        </div>
+      )}
 
       {/* =================================================================== */}
       {/* TAB 1: 기획서 (시스템 개편)                                            */}
@@ -1356,6 +1341,12 @@ export default function GearAndTowerClient({
           </section>
         </article>
       )}
+
+      {/* =================================================================== */}
+      {/* TAB 4: v0.4.0 업데이트                                                */}
+      {/* =================================================================== */}
+      {activeTab === "v04" && <GearAndTowerV04 onZoom={setZoomImage} />}
+
       {zoomImage && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 sm:p-8"
